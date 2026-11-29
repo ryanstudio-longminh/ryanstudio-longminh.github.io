@@ -1,1455 +1,1047 @@
 <!DOCTYPE html>
-<html class="dark scroll-smooth" lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYAN.STUDIO — Creative Technologist &amp; 3D WebGL Architect | Long Minh</title>
-  <meta name="description" content="Freelance Full-Stack Web Developer, 3D WebGL UI Architect &amp; Python Automation Engineer. Interactive live prototypes delivered before you pay." />
-  <meta property="og:title" content="RYAN.STUDIO — 3D WebGL &amp; Automation Engineering" />
-  <meta property="og:description" content="Explore 6 live interactive 3D WebGL, Spatial BIM, SVG &amp; Video systems built by Long Minh." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2'%3E%3Cpath d='M12 2L21 7V17L12 22L3 17V7L12 2Z'/%3E%3Cpath d='M12 22V12M12 12L21 7M12 12L3 7'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Epilogue:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,200..700,0..1,-50..200" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan.Studio — Creative Technologist & 3D WebGL Portfolio</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
+  <!-- Google Fonts: Epilogue & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=JetBrains+Mono:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
     tailwind.config = {
-      darkMode: "class",
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            "background": "#07080d",
-            "surface": "#0b0d13",
-            "surface-dim": "#07080d",
-            "surface-container-lowest": "#090b10",
-            "surface-container-low": "#11141c",
-            "surface-container": "#161a24",
-            "surface-container-high": "#1d2230",
-            "surface-container-highest": "#252b3b",
-            "surface-variant": "#262b38",
-            "primary": "#5af0b3",
-            "primary-container": "#34d399",
-            "primary-fixed": "#68fcbf",
-            "primary-fixed-dim": "#45dfa4",
-            "on-primary": "#003825",
-            "on-primary-container": "#022c1e",
-            "secondary": "#e2c792",
-            "secondary-fixed": "#fbdfa8",
-            "cyan-accent": "#22d3ee",
-            "on-surface": "#eef2f6",
-            "on-surface-variant": "#a3b1bd",
-            "outline": "#6c7a89",
-            "outline-variant": "#252c38"
+            obsidian: '#07080D',
+            brandEmerald: '#10B981',
+            brandCyan: '#06B6D4',
+            surfaceDark: '#0D1017',
           },
           fontFamily: {
-            headline: ["Epilogue", "sans-serif"],
-            body: ["DM Sans", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
-          },
-          spacing: {
-            "space-xs": "0.25rem",
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
-            "space-lg": "1.5rem",
-            "space-xl": "3rem",
-            "gutter": "1.5rem",
-            "margin": "1.5rem"
+            epilogue: ['"Epilogue"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
-    };
+    }
   </script>
   <style>
-    @layer base {
-      html, body {
-        margin: 0;
-        padding: 0;
-        background-color: #07080d;
-        color: #eef2f6;
-        font-family: "DM Sans", sans-serif;
-        max-width: 100%;
-        overflow-x: hidden;
-      }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #07080D;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
 
-    /* Subtle architectural grid + grain */
-    .bg-grid-pattern {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+    /* Ambient room radial glow */
+    .hero-glow-core {
+      background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 30%, rgba(7, 8, 13, 0) 70%);
     }
 
-    /* Scroll progress bar */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: linear-gradient(90deg, #34d399, #22d3ee, #e2c792);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
-      z-index: 100;
-      transition: width 0.08s linear;
+    .ambient-room-light {
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(20, 184, 166, 0.15), rgba(7, 8, 13, 0));
     }
 
-    /* Animated Shimmer Text */
-    .text-shimmer {
-      background: linear-gradient(110deg, #34d399 0%, #e2c792 35%, #22d3ee 65%, #34d399 100%);
-      background-size: 220% auto;
+    /* Gradient Shimmer Text */
+    .gradient-shimmer-title {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 25%, #22D3EE 50%, #06B6D4 75%, #3B82F6 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerFlow 6s linear infinite;
+      animation: shimmerFlow 7s ease infinite;
     }
+
     @keyframes shimmerFlow {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    /* Marquee Ticker */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
+    /* Grid Overlay */
+    .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
     }
 
-    /* Linear/Vercel Cursor Spotlight Cards */
-    .spotlight-card {
+    /* Emerald Glow border */
+    .glow-emerald-border {
       position: relative;
-      --mx: 50%;
-      --my: 50%;
-      background: rgba(17, 20, 28, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-      transform-style: preserve-3d;
+      box-shadow: 0 0 20px -3px rgba(16, 185, 129, 0.4), inset 0 0 12px -2px rgba(16, 185, 129, 0.3);
+      transition: all 0.3s ease;
     }
-    .spotlight-card::before {
-      content: "";
+    .glow-emerald-border:hover {
+      box-shadow: 0 0 30px 2px rgba(16, 185, 129, 0.65), inset 0 0 16px 0px rgba(52, 211, 153, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Particle float animation */
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+      50% { transform: translateY(-25px) translateX(12px); opacity: 0.85; }
+    }
+    .particle {
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(52, 211, 153, 0.48), rgba(34, 211, 238, 0.16) 40%, transparent 70%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      border-radius: 9999px;
       pointer-events: none;
-    }
-    .spotlight-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(480px circle at var(--mx) var(--my), rgba(52, 211, 153, 0.09), transparent 55%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-    .spotlight-card:hover::before,
-    .spotlight-card:hover::after {
-      opacity: 1;
-    }
-    .spotlight-card:hover {
-      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65), 0 0 32px -12px rgba(52, 211, 153, 0.16);
+      animation: floatParticle linear infinite;
     }
 
-    /* Gold spotlight variant */
-    .spotlight-gold::before {
-      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(226, 199, 146, 0.52), rgba(52, 211, 153, 0.16) 40%, transparent 70%);
+    /* Subtle HUD corner frame styling */
+    .hud-bracket {
+      stroke: rgba(16, 185, 129, 0.45);
+      transition: stroke 0.3s ease;
     }
-    .spotlight-gold::after {
-      background: radial-gradient(480px circle at var(--mx) var(--my), rgba(226, 199, 146, 0.09), transparent 55%);
+    .hud-box:hover .hud-bracket {
+      stroke: rgba(6, 182, 212, 0.8);
     }
-
-    /* Cyan spotlight variant */
-    .spotlight-cyan::before {
-      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.5), rgba(52, 211, 153, 0.15) 40%, transparent 70%);
-    }
-    .spotlight-cyan::after {
-      background: radial-gradient(480px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.09), transparent 55%);
-    }
-
-    /* Scroll Reveal */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(24px);
-      filter: blur(4px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
-    }
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-
-    /* SVG wireframe animations */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .svg-orbit {
-      transform-origin: center;
-      animation: spinSlow 24s linear infinite;
-    }
-    @keyframes dashMove {
-      to { stroke-dashoffset: -40; }
-    }
-    .svg-flow {
-      animation: dashMove 3s linear infinite;
-    }
-
-    /* Interactive 3D Viewport scanline */
-    .hud-scanline {
-      background: linear-gradient(to bottom, transparent 0%, rgba(52, 211, 153, 0.05) 50%, transparent 100%);
-      background-size: 100% 8px;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #07080d; }
-    ::-webkit-scrollbar-thumb { background: #252b3b; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #34d399; }
   </style>
 </head>
-<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<body class="min-h-screen relative flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress"></div>
+  <!-- Ambient Light & Room-like Glow -->
+  <div class="fixed inset-0 ambient-room-light pointer-events-none z-0"></div>
+  <div class="fixed inset-0 hero-glow-core pointer-events-none z-0"></div>
+  <div class="fixed inset-0 bg-grid-pattern opacity-40 pointer-events-none z-0 mask-radial"></div>
 
-  <!-- Fixed Architectural Background Layers -->
-  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
-  <div class="fixed -top-40 -left-24 w-[580px] h-[580px] bg-primary-container/[0.07] rounded-full blur-[150px] pointer-events-none z-0"></div>
-  <div class="fixed top-1/3 -right-24 w-[520px] h-[520px] bg-cyan-accent/[0.05] rounded-full blur-[160px] pointer-events-none z-0"></div>
+  <!-- Decorative Floating Particles Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="particle bg-emerald-400 w-1.5 h-1.5 top-[18%] left-[14%]" style="animation-duration: 9s; animation-delay: 0s;"></div>
+    <div class="particle bg-cyan-400 w-2 h-2 top-[32%] right-[18%]" style="animation-duration: 12s; animation-delay: 1.5s;"></div>
+    <div class="particle bg-emerald-300 w-1 h-1 top-[65%] left-[22%]" style="animation-duration: 7s; animation-delay: 3s;"></div>
+    <div class="particle bg-teal-200 w-1.5 h-1.5 top-[48%] right-[28%]" style="animation-duration: 11s; animation-delay: 2s;"></div>
+    <div class="particle bg-cyan-300 w-2 h-2 top-[78%] right-[12%]" style="animation-duration: 10s; animation-delay: 4.5s;"></div>
+    <div class="particle bg-emerald-500 w-1 h-1 top-[22%] right-[38%]" style="animation-duration: 8s; animation-delay: 2.2s;"></div>
+    <div class="particle bg-indigo-300 w-1 h-1 top-[82%] left-[40%]" style="animation-duration: 14s; animation-delay: 5s;"></div>
+    <div class="particle bg-cyan-400 w-1.5 h-1.5 top-[15%] left-[62%]" style="animation-duration: 13s; animation-delay: 1s;"></div>
+  </div>
 
-  <!-- =========================================================================
-       NAVBAR (FLOATING BLUR GLASS HUD)
-       ========================================================================= -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-background/75 backdrop-blur-xl border-b border-white/[0.07]">
-    <div class="h-18 sm:h-20 max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4 py-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-4 shrink-0">
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-container/25 to-cyan-accent/15 border border-primary-container/40 flex items-center justify-center text-primary group-hover:scale-105 group-hover:border-primary transition-all duration-200 shadow-[0_0_16px_rgba(52,211,153,0.18)]">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" />
-              <path d="M12 22V12M12 12L21 7M12 12L3 7" stroke-opacity="0.7" />
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline font-bold text-base tracking-tight text-on-surface uppercase leading-none">Ryan.Studio</span>
-            <span class="font-mono text-[10px] text-outline tracking-widest uppercase mt-1 leading-none">Long Minh · Architect</span>
-          </div>
-        </a>
-        <div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container/80 border border-white/[0.06]">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
-          </span>
-          <span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">SYS.ONLINE · HCMC GMT+7</span>
+  <!-- HUD Corner Decor: Top-Right -->
+  <div class="absolute top-6 right-8 hidden lg:flex flex-col items-end z-20 pointer-events-none select-none opacity-80 hud-box">
+    <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-emerald-400/80 uppercase">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>SYS.LIVE // 21.0285° N, 105.8542° E</span>
+    </div>
+    <svg class="w-28 h-12 mt-1 hud-bracket" viewBox="0 0 112 48" fill="none">
+      <path d="M0 2 H102 L110 10 V48" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" stroke-dashoffset="1" />
+      <path d="M70 2 H102 L110 10 V42" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="102" cy="2" r="1.5" fill="#10B981" />
+      <rect x="25" y="10" width="40" height="2" fill="rgba(6, 182, 212, 0.4)" />
+    </svg>
+    <div class="text-[9px] font-mono text-zinc-500 tracking-wider">RENDER_ENGINE: WEBGL_READY</div>
+  </div>
+
+  <!-- HUD Corner Decor: Bottom-Left -->
+  <div class="absolute bottom-8 left-8 hidden lg:flex flex-col items-start z-20 pointer-events-none select-none opacity-80 hud-box">
+    <div class="text-[9px] font-mono text-zinc-500 tracking-widest mb-1">FPS: 60.0 // LATENCY: 12ms</div>
+    <svg class="w-28 h-12 hud-bracket" viewBox="0 0 112 48" fill="none">
+      <path d="M112 46 H10 L2 38 V0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" />
+      <path d="M42 46 H10 L2 38 V6" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="10" cy="46" r="1.5" fill="#10B981" />
+      <rect x="48" y="36" width="30" height="2" fill="rgba(16, 185, 129, 0.4)" />
+    </svg>
+    <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-cyan-400/80 uppercase mt-1">
+      <span>SECURE_SESSION // V3.8-PRO</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-7xl mx-auto px-6 py-6 md:py-8 flex items-center justify-between relative z-30">
+    <!-- Logo Left -->
+    <a href="#hero" class="group flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-transform duration-300 group-hover:scale-105">
+        <div class="w-full h-full bg-[#07080D] rounded-[7px] flex items-center justify-center">
+          <span class="font-epilogue font-black text-xs text-emerald-400">R.</span>
         </div>
       </div>
+      <span class="font-epilogue font-extrabold text-xl md:text-2xl text-white tracking-tight group-hover:text-emerald-300 transition-colors">
+        Ryan<span class="text-emerald-400">.</span>Studio
+      </span>
+    </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-surface-container-low/80 border border-white/[0.06]">
-        <a href="#work" class="nav-link px-4 py-1.5 rounded-full font-mono text-xs text-on-surface bg-surface-container-high transition-colors">Work</a>
-        <a href="#capabilities" class="nav-link px-4 py-1.5 rounded-full font-mono text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors">Capabilities</a>
-        <a href="#engineering" class="nav-link px-4 py-1.5 rounded-full font-mono text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors">Engineering</a>
-        <a href="#contact" class="nav-link px-4 py-1.5 rounded-full font-mono text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors">Contact</a>
+    <!-- Center Nav Links + Right CTA -->
+    <div class="flex items-center space-x-6 md:space-x-10">
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-400 tracking-wide">
+        <a href="#work" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          Work
+        </a>
+        <a href="#services" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          Services
+        </a>
+        <a href="#about" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          About
+        </a>
+        <a href="#contact" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          Contact
+        </a>
       </nav>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="https://github.com/ryanstudio-longminh" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub"
-           class="w-9 h-9 rounded-full bg-surface-container-low border border-white/[0.08] hover:border-primary-container/50 hover:bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-all">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="#contact"
-           class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-mono text-xs font-bold tracking-wide transition-all duration-200 shadow-[0_0_24px_rgba(52,211,153,0.28)] hover:shadow-[0_0_32px_rgba(52,211,153,0.48)] hover:scale-[1.03]">
-          <span class="material-symbols-outlined text-[15px]">bolt</span>
-          <span>Start a Project</span>
-        </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                class="md:hidden w-9 h-9 rounded-full bg-surface-container-low border border-white/[0.08] flex items-center justify-center text-on-surface">
-          <span class="material-symbols-outlined text-[20px]">menu</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.06] bg-background/95 backdrop-blur-xl px-4 py-3">
-      <div class="flex flex-col gap-1.5 font-mono text-xs">
-        <a href="#work" class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container">01 // Work Archive</a>
-        <a href="#capabilities" class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container">02 // Capabilities</a>
-        <a href="#engineering" class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container">03 // Open Source Code</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg text-primary font-semibold hover:bg-surface-container">04 // Start a Project →</a>
-      </div>
+      <!-- 'Hire Me' CTA Button with emerald glow border -->
+      <a href="#contact" class="glow-emerald-border relative inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-emerald-500/70 bg-[#0B1015]/90 text-sm font-semibold text-white tracking-wide overflow-hidden group">
+        <span class="absolute inset-0 bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <span class="relative flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-emerald-300 group-hover:text-white transition-colors">Hire Me</span>
+          <svg class="w-4 h-4 text-emerald-400 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </span>
+      </a>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 w-full max-w-full overflow-x-clip pt-20">
-
-    <!-- =======================================================================
-         1. SPLIT INTERACTIVE 3D HERO SECTION
-         ======================================================================= -->
-    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 pb-16 lg:pt-12 lg:pb-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-        <!-- Left Column (58%) -->
-        <div class="lg:col-span-7 min-w-0 flex flex-col gap-5">
-          <!-- Telemetry Eyebrow -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container/80 border border-primary-container/25 w-fit max-w-full shadow-sm">
-            <span class="relative flex h-2 w-2 shrink-0">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
-            </span>
-            <span class="font-mono text-[10px] sm:text-[11px] text-primary uppercase tracking-wider sm:tracking-widest font-medium truncate">CREATIVE TECHNOLOGIST &amp; 3D ARCHITECT</span>
-          </div>
-
-          <!-- Editorial Display Headline -->
-          <h1 class="font-headline font-bold text-[30px] sm:text-5xl xl:text-[64px] leading-[1.06] tracking-[-0.03em] text-on-surface uppercase break-words">
-            Engineering <span class="text-shimmer">Spatial Web</span> &amp; High-Craft Digital Products.
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="font-body text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-            Senior interactive frontend, real-time <span class="text-on-surface font-medium">Three.js WebGL configurators</span>, and <span class="text-on-surface font-medium">Python automation engines</span> — delivered as a deployed live prototype before you commit.
-          </p>
-
-          <!-- Telemetry Metric Bento Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <div class="spotlight-card rounded-xl p-3.5 flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-primary">
-                <span class="material-symbols-outlined text-[16px]">speed</span>
-                <span class="font-headline font-bold text-xl text-on-surface leading-none counter-val" data-target="98" data-suffix="+">98+</span>
-              </div>
-              <span class="font-mono text-[10px] text-outline uppercase tracking-wider">PageSpeed Core</span>
-            </div>
-            <div class="spotlight-card spotlight-gold rounded-xl p-3.5 flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-secondary">
-                <span class="material-symbols-outlined text-[16px]">schedule</span>
-                <span class="font-headline font-bold text-xl text-on-surface leading-none">24–48h</span>
-              </div>
-              <span class="font-mono text-[10px] text-outline uppercase tracking-wider">Live Prototype</span>
-            </div>
-            <div class="spotlight-card spotlight-cyan rounded-xl p-3.5 flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-cyan-accent">
-                <span class="material-symbols-outlined text-[16px]">view_in_ar</span>
-                <span class="font-headline font-bold text-xl text-on-surface leading-none counter-val" data-target="60" data-suffix=" FPS">60 FPS</span>
-              </div>
-              <span class="font-mono text-[10px] text-outline uppercase tracking-wider">WebGL Guaranteed</span>
-            </div>
-            <div class="spotlight-card rounded-xl p-3.5 flex flex-col gap-1">
-              <div class="flex items-center gap-1.5 text-primary">
-                <span class="material-symbols-outlined text-[16px]">verified_user</span>
-                <span class="font-headline font-bold text-xl text-on-surface leading-none">0-Risk</span>
-              </div>
-              <span class="font-mono text-[10px] text-outline uppercase tracking-wider">Pay-On-Approval</span>
-            </div>
-          </div>
-
-          <!-- Primary CTA & Full Social Dock (with Facebook + Instagram + LinkedIn + GitHub + WhatsApp + Email) -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <div class="flex flex-wrap items-center gap-3">
-              <a href="#work"
-                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-[0_0_24px_rgba(52,211,153,0.28)] hover:scale-[1.03] group">
-                <span>Explore Live Systems</span>
-                <span class="material-symbols-outlined text-[17px] group-hover:translate-y-0.5 transition-transform">arrow_downward</span>
-              </a>
-              <a href="https://contra.com/long_minh_4k8upqa7" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-surface-container border border-white/[0.1] hover:border-secondary/60 text-on-surface font-mono text-xs font-medium uppercase tracking-wider transition-all hover:bg-surface-container-high">
-                <span>Hire on Contra</span>
-                <span class="material-symbols-outlined text-[15px] text-secondary">north_east</span>
-              </a>
-            </div>
-
-            <div class="hidden sm:block w-px h-8 bg-white/10"></div>
-
-            <!-- Social Icon Dock: GitHub, LinkedIn, Facebook, Instagram, WhatsApp, Email -->
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="https://github.com/ryanstudio-longminh" target="_blank" rel="noopener noreferrer" title="GitHub — ryanstudio-longminh" aria-label="GitHub"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-primary/60 hover:bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/long-minh-7bb725452/" target="_blank" rel="noopener noreferrer" title="LinkedIn — Long Minh" aria-label="LinkedIn"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-[#0A66C2]/80 hover:bg-surface-container text-on-surface-variant hover:text-[#60a5fa] flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </a>
-              <a href="https://www.facebook.com/profile.php?id=61594684896797" target="_blank" rel="noopener noreferrer" title="Facebook — Long Minh" aria-label="Facebook"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-[#1877F2]/80 hover:bg-surface-container text-on-surface-variant hover:text-[#3b82f6] flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-              </a>
-              <a href="https://www.instagram.com/longminh8553/" target="_blank" rel="noopener noreferrer" title="Instagram — @longminh8553" aria-label="Instagram"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-[#E1306C]/80 hover:bg-surface-container text-on-surface-variant hover:text-[#f472b6] flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              </a>
-              <a href="https://wa.me/84917016522" target="_blank" rel="noopener noreferrer" title="WhatsApp — +84 917 016 522" aria-label="WhatsApp"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-[#25D366]/80 hover:bg-surface-container text-on-surface-variant hover:text-[#4ade80] flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-              </a>
-              <a href="mailto:longminh8553@gmail.com" title="Email — longminh8553@gmail.com" aria-label="Email"
-                 class="w-10 h-10 rounded-xl bg-surface-container-low border border-white/[0.08] hover:border-secondary/80 hover:bg-surface-container text-on-surface-variant hover:text-secondary flex items-center justify-center transition-all hover:-translate-y-0.5">
-                <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Interactive Three.js WebGL HUD Viewport (42%) -->
-        <div class="lg:col-span-5 min-w-0 flex flex-col gap-2.5">
-          <div class="relative w-full rounded-2xl bg-surface-container-lowest/90 border border-white/[0.1] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-            <!-- 4 HUD Corner Crosshairs -->
-            <span class="absolute top-1.5 left-1.5 font-mono text-[10px] text-primary/70 select-none pointer-events-none">+</span>
-            <span class="absolute top-1.5 right-1.5 font-mono text-[10px] text-primary/70 select-none pointer-events-none">+</span>
-            <span class="absolute bottom-1.5 left-1.5 font-mono text-[10px] text-primary/70 select-none pointer-events-none">+</span>
-            <span class="absolute bottom-1.5 right-1.5 font-mono text-[10px] text-primary/70 select-none pointer-events-none">+</span>
-
-            <!-- Live HUD Status Header -->
-            <div class="w-full px-3 py-2 rounded-xl bg-surface-container/80 border border-white/[0.05] flex items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse shrink-0"></span>
-                <span id="live-fps-hud" class="font-mono text-[10px] sm:text-[11px] text-primary tracking-wider uppercase font-semibold truncate">LIVE // WEBGL 2.0</span>
-              </div>
-              <span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider shrink-0">DRAG TO ORBIT</span>
-            </div>
-
-            <!-- Interactive WebGL Viewport -->
-            <div id="hero-webgl-wrap" class="relative w-full h-[360px] sm:h-[430px] rounded-xl overflow-hidden bg-gradient-to-b from-surface-container-low/60 to-surface-container-lowest cursor-grab active:cursor-grabbing border border-white/[0.04]">
-              <div class="absolute inset-0 hud-scanline pointer-events-none z-10 opacity-40"></div>
-              <div id="threejs-hero-canvas" class="w-full h-full"></div>
-              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/60 to-transparent pointer-events-none z-10"></div>
-              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-20">
-                <span id="geometry-readout" class="font-mono text-[10px] text-on-surface-variant tracking-widest uppercase">MESH: TORUS_KNOT_P2Q3 // REAL-TIME</span>
-                <span class="font-mono text-[10px] text-secondary uppercase tracking-wider hidden sm:inline">INTERACTIVE 3D</span>
-              </div>
-            </div>
-
-            <!-- Interactive Geometry Mode Switcher -->
-            <div class="grid grid-cols-3 gap-1.5 mt-2.5">
-              <button type="button" id="mode-btn-1" onclick="window.switchThreeMode(1)"
-                      class="three-mode-btn px-2 py-2 rounded-xl bg-primary-container/15 border border-primary-container/50 text-primary font-mono text-[11px] tracking-wider uppercase transition-all text-center font-semibold cursor-pointer">
-                01 Trefoil
-              </button>
-              <button type="button" id="mode-btn-2" onclick="window.switchThreeMode(2)"
-                      class="three-mode-btn px-2 py-2 rounded-xl bg-surface-container-low border border-white/[0.06] text-on-surface-variant hover:text-on-surface hover:border-white/20 font-mono text-[11px] tracking-wider uppercase transition-all text-center font-medium cursor-pointer">
-                02 Lattice
-              </button>
-              <button type="button" id="mode-btn-3" onclick="window.switchThreeMode(3)"
-                      class="three-mode-btn px-2 py-2 rounded-xl bg-surface-container-low border border-white/[0.06] text-on-surface-variant hover:text-on-surface hover:border-white/20 font-mono text-[11px] tracking-wider uppercase transition-all text-center font-medium cursor-pointer">
-                03 Quantum
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         2. INFINITE TELEMETRY MARQUEE TICKER
-         ======================================================================= -->
-    <div class="marquee-wrap w-full border-y border-white/[0.07] py-3.5 bg-surface-container-lowest/85 backdrop-blur-md overflow-hidden select-none">
-      <div class="marquee-track font-mono text-xs tracking-widest uppercase text-primary/85">
-        <div class="flex items-center gap-7 pr-7">
-          <span>THREE.JS R128+ WEBGL2</span><span class="text-white/20">/</span>
-          <span>CUSTOM GLSL SHADERS</span><span class="text-white/20">/</span>
-          <span>INTERACTIVE 3D CONFIGURATORS</span><span class="text-white/20">/</span>
-          <span>TYPESCRIPT ARCHITECTURE</span><span class="text-white/20">/</span>
-          <span>FASTAPI DATA PIPELINES</span><span class="text-white/20">/</span>
-          <span>PLAYWRIGHT VISUAL QA</span><span class="text-white/20">/</span>
-          <span class="text-secondary">60 FPS GUARANTEED</span><span class="text-white/20">/</span>
-          <span>LIVE DEMO BEFORE YOU PAY</span><span class="text-white/20">/</span>
-        </div>
-        <div class="flex items-center gap-7 pr-7" aria-hidden="true">
-          <span>THREE.JS R128+ WEBGL2</span><span class="text-white/20">/</span>
-          <span>CUSTOM GLSL SHADERS</span><span class="text-white/20">/</span>
-          <span>INTERACTIVE 3D CONFIGURATORS</span><span class="text-white/20">/</span>
-          <span>TYPESCRIPT ARCHITECTURE</span><span class="text-white/20">/</span>
-          <span>FASTAPI DATA PIPELINES</span><span class="text-white/20">/</span>
-          <span>PLAYWRIGHT VISUAL QA</span><span class="text-white/20">/</span>
-          <span class="text-secondary">60 FPS GUARANTEED</span><span class="text-white/20">/</span>
-          <span>LIVE DEMO BEFORE YOU PAY</span><span class="text-white/20">/</span>
-        </div>
-      </div>
+  <!-- Center Hero Section -->
+  <main class="w-full max-w-5xl mx-auto px-6 pt-6 pb-12 flex-1 flex flex-col items-center justify-center text-center relative z-20">
+    
+    <!-- Status / Availability Micro Badge -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-950/20 backdrop-blur-md mb-8 shadow-sm">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <span class="text-xs font-mono uppercase tracking-widest text-emerald-300 font-medium">Available for Select Q2/Q3 Projects</span>
     </div>
 
-    <!-- =======================================================================
-         3. FLAGSHIP INTERACTIVE LIVE DEMOS BENTO GRID (#work)
-         ======================================================================= -->
-    <section id="work" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-24 flex flex-col gap-8">
-      <!-- Header + Interactive Filter Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal-up">
-        <div class="flex flex-col gap-2.5">
-          <span class="font-mono text-xs text-primary uppercase tracking-widest">01 // SELECTED INTERACTIVE SYSTEMS</span>
-          <h2 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface uppercase tracking-tight">Production Prototypes &amp; 3D Architectures</h2>
-          <p class="font-body text-base text-on-surface-variant max-w-xl">
-            Every system below is live, interactive, and deployed — click any card to test the real Three.js, 360° spatial, or SVG engine in your browser.
+    <!-- Massive Gradient Shimmer Title -->
+    <h1 class="font-epilogue font-black text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight leading-none mb-6">
+      <span class="gradient-shimmer-title filter drop-shadow-[0_15px_30px_rgba(16,185,129,0.25)]">
+        Ryan.Studio
+      </span>
+    </h1>
+
+    <!-- Tagline -->
+    <p class="font-sans font-medium text-lg sm:text-xl md:text-2xl text-zinc-200 tracking-wide max-w-3xl mb-3">
+      Full-Stack 3D WebGL <span class="text-emerald-400 mx-1.5">·</span> UI <span class="text-cyan-400 mx-1.5">·</span> Python &amp; AI Automation
+    </p>
+
+    <!-- Subtitle: Location -->
+    <div class="inline-flex items-center gap-2 text-zinc-400 font-sans text-sm md:text-base font-normal mb-10 tracking-wide">
+      <svg class="w-4 h-4 text-emerald-400/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span>Ho Chi Minh City, Vietnam</span>
+      <span class="text-lg leading-none" title="Vietnam">🇻🇳</span>
+    </div>
+
+    <!-- Six Social Platform Pill Buttons Row -->
+    <div class="w-full flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 mb-10 max-w-4xl px-2">
+      
+      <!-- 1. Contra (Amber / Gold pill) -->
+      <a href="https://contra.com/long_minh_4k8upqa7" target="_blank" rel="noopener noreferrer" 
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-amber-500/40 bg-gradient-to-r from-amber-500/15 to-yellow-500/10 hover:from-amber-500/30 hover:to-yellow-500/25 hover:border-amber-400 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(245,158,11,0.25)] transition-all duration-200 hover:-translate-y-0.5">
+        <div class="w-4 h-4 rounded-full bg-amber-400 flex items-center justify-center text-[#07080D] font-black text-[10px] leading-none">
+          ⚡
+        </div>
+        <span>Contra</span>
+      </a>
+
+      <!-- 2. LinkedIn (Blue pill) -->
+      <a href="https://www.linkedin.com/in/long-minh-7bb725452/" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-blue-500/40 bg-gradient-to-r from-blue-600/15 to-blue-500/10 hover:from-blue-600/30 hover:to-blue-500/25 hover:border-blue-400 text-blue-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(59,130,246,0.25)] transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-3.5 h-3.5 fill-blue-400" viewBox="0 0 24 24">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <!-- 3. WhatsApp (Green pill) -->
+      <a href="https://wa.me/84917016522" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-500/40 bg-gradient-to-r from-emerald-600/15 to-green-500/10 hover:from-emerald-600/30 hover:to-green-500/25 hover:border-emerald-400 text-emerald-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(16,185,129,0.25)] transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-3.5 h-3.5 fill-emerald-400" viewBox="0 0 24 24">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.09-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <!-- 4. Email (Red pill) -->
+      <a href="mailto:longminh8553@gmail.com" 
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-rose-500/40 bg-gradient-to-r from-rose-600/15 to-red-500/10 hover:from-rose-600/30 hover:to-red-500/25 hover:border-rose-400 text-rose-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(244,63,94,0.25)] transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-3.5 h-3.5 stroke-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>Email</span>
+      </a>
+
+      <!-- 5. Facebook (Deep blue pill) -->
+      <a href="https://www.facebook.com/profile.php?id=61594684896797" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-indigo-500/40 bg-gradient-to-r from-indigo-700/20 to-blue-700/15 hover:from-indigo-700/35 hover:to-blue-700/30 hover:border-indigo-400 text-indigo-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(99,102,241,0.25)] transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-3.5 h-3.5 fill-indigo-400" viewBox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+
+      <!-- 6. Instagram (Purple-pink gradient pill) -->
+      <a href="https://www.instagram.com/longminh8553/" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-fuchsia-500/40 bg-gradient-to-r from-purple-600/20 via-pink-600/15 to-fuchsia-600/20 hover:from-purple-600/35 hover:via-pink-600/30 hover:to-fuchsia-600/35 hover:border-fuchsia-400 text-pink-200 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-sm shadow-[0_0_15px_-3px_rgba(217,70,239,0.3)] transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-3.5 h-3.5 fill-pink-400" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+
+    </div>
+
+    <!-- Italic Gold Quote Text -->
+    <div class="relative px-6 py-3 rounded-2xl bg-amber-500/[0.03] border border-amber-500/20 backdrop-blur-sm max-w-2xl">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-2 bg-[#07080D] text-[10px] font-mono tracking-widest text-amber-400/80 uppercase">
+        Philosophy
+      </div>
+      <p class="font-serif italic text-amber-300/90 text-sm sm:text-base md:text-lg tracking-wide drop-shadow-[0_2px_10px_rgba(245,158,11,0.2)]">
+        &ldquo;Free live demos first — if you love it, we talk price.&rdquo;
+      </p>
+    </div>
+
+  
+<section id="work" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20">
+<div class="flex flex-col w-full text-zinc-200">
+<!-- Interactive Filter State & Scope Wrapper -->
+<section class="w-full relative z-10 py-6 md:py-10" id="portfolio-archive">
+<!-- Ambient Inner Canvas Accents -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-56 bg-emerald-500/10 blur-[110px] pointer-events-none -z-10 rounded-full"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 bg-cyan-500/10 blur-[130px] pointer-events-none -z-10 rounded-full"></div>
+<div class="absolute bottom-10 -left-20 w-96 h-96 bg-emerald-600/5 blur-[140px] pointer-events-none -z-10 rounded-full"></div>
+<!-- Header Block -->
+<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-12">
+<!-- Section Kicker Tag -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 shadow-[0_0_20px_rgba(16,185,129,0.15)] mb-5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981] animate-pulse"></span>
+<span class="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300 font-semibold">// 01. PORTFOLIO ARCHIVE</span>
+<span class="text-zinc-600 text-xs">/</span>
+<span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">CURATED CREATIVE ENGINEERING</span>
+</div>
+<!-- Main Display Title -->
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black font-headline tracking-tight text-white mb-4 drop-shadow-[0_10px_35px_rgba(16,185,129,0.25)]">
+        Selected <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Works</span>
+</h2>
+<!-- Subtitle Description -->
+<p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+        Bespoke 3D WebGL experiences, generative spatial interfaces, and high-performance creative development engineered for tactile immersion.
+      </p>
+<!-- Category Filter Pills -->
+<div class="flex flex-wrap items-center justify-center gap-2.5 mt-8 p-1.5 rounded-full bg-zinc-900/80 backdrop-blur-md shadow-inner" id="filter-container">
+<button class="filter-btn active-filter px-5 py-2 rounded-full text-xs font-mono font-medium tracking-wider transition-all duration-300 bg-emerald-500 text-zinc-950 shadow-[0_0_20px_rgba(16,185,129,0.45)]" data-filter="all" type="button">
+          ALL [06]
+        </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs font-mono font-medium tracking-wider transition-all duration-300 text-zinc-400 hover:text-white bg-transparent hover:bg-zinc-800/60" data-filter="webgl" type="button">
+          3D WEBGL [04]
+        </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs font-mono font-medium tracking-wider transition-all duration-300 text-zinc-400 hover:text-white bg-transparent hover:bg-zinc-800/60" data-filter="spatial" type="button">
+          SPATIAL UI [03]
+        </button>
+<button class="filter-btn px-5 py-2 rounded-full text-xs font-mono font-medium tracking-wider transition-all duration-300 text-zinc-400 hover:text-white bg-transparent hover:bg-zinc-800/60" data-filter="vector" type="button">
+          VECTOR &amp; AUDIO [02]
+        </button>
+</div>
+</div>
+<!-- Bento Portfolio Grid (3 cols, 2 rows desktop) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full" id="projects-grid">
+<!-- Card 1: Ryan.Studio 3D Agency -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(16,185,129,0.35)] relative" data-category="webgl spatial">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-emerald-600/30 via-teal-900/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated 3D Graphic (Vector Node Matrix) -->
+<svg class="w-36 h-36 opacity-75 group-hover:opacity-100 group-hover:rotate-12 transition-all duration-700 ease-out" fill="none" viewbox="0 0 160 160">
+<polygon opacity="0.6" points="80,15 140,50 140,110 80,145 20,110 20,50" stroke="#34D399" stroke-dasharray="4 3" stroke-width="1.2"></polygon>
+<polygon points="80,35 120,60 120,100 80,125 40,100 40,60" stroke="#22D3EE" stroke-width="1.6"></polygon>
+<circle cx="80" cy="80" fill="#10B981" fill-opacity="0.25" r="18" stroke="#10B981" stroke-width="2"></circle>
+<line stroke="#06B6D4" stroke-linecap="round" stroke-width="1.2" x1="80" x2="80" y1="35" y2="125"></line>
+<line stroke="#06B6D4" stroke-width="1.2" x1="40" x2="120" y1="60" y2="100"></line>
+<line stroke="#06B6D4" stroke-width="1.2" x1="40" x2="120" y1="100" y2="60"></line>
+<circle cx="80" cy="35" fill="#6EE7B7" r="3"></circle>
+<circle cx="120" cy="60" fill="#6EE7B7" r="3"></circle>
+<circle cx="120" cy="100" fill="#6EE7B7" r="3"></circle>
+<circle cx="80" cy="125" fill="#6EE7B7" r="3"></circle>
+<circle cx="40" cy="100" fill="#6EE7B7" r="3"></circle>
+<circle cx="40" cy="60" fill="#6EE7B7" r="3"></circle>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-emerald-300">LIVE DEMO</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_01 // 60FPS
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-emerald-300 transition-colors">
+              Ryan.Studio 3D Agency
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2025</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Next-gen agency showcase featuring custom WebGL shaders, fluid interactive particles, and WebAR product previews.
           </p>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-low border border-white/[0.07] w-fit">
-          <button type="button" data-filter="all"
-                  class="filter-btn active px-3.5 py-2 rounded-lg font-mono text-xs text-on-primary-container bg-primary-container font-semibold tracking-wider uppercase transition-all cursor-pointer">
-            All Systems (6)
-          </button>
-          <button type="button" data-filter="webgl"
-                  class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs text-on-surface-variant hover:text-on-surface tracking-wider uppercase transition-all cursor-pointer">
-            3D WebGL
-          </button>
-          <button type="button" data-filter="spatial"
-                  class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs text-on-surface-variant hover:text-on-surface tracking-wider uppercase transition-all cursor-pointer">
-            Spatial &amp; BIM
-          </button>
-          <button type="button" data-filter="vector"
-                  class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs text-on-surface-variant hover:text-on-surface tracking-wider uppercase transition-all cursor-pointer">
-            Vector &amp; Media
-          </button>
-        </div>
-      </div>
-
-      <!-- 3-Column Interactive Showcase Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- CARD 1: Ryan.Studio 3D Agency -->
-        <a href="https://ryanstudio-longminh.github.io/portfolio/" target="_blank" rel="noopener noreferrer" data-category="webgl"
-           class="project-card spotlight-card tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>01 // THREE.JS · WEBGL · GSAP</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <!-- SVG Visualizer -->
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-primary/70 group-hover:text-primary transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <polygon class="opacity-35" points="160,18 275,78 160,138 45,78" stroke-dasharray="4 3" stroke-width="1.2" />
-                <polygon points="160,46 235,86 160,126 85,86" stroke-width="1.6" />
-                <line class="opacity-55" stroke-width="1.2" x1="160" x2="160" y1="46" y2="126" />
-                <line class="opacity-30" stroke-width="1.2" x1="45" x2="45" y1="78" y2="128" />
-                <line class="opacity-30" stroke-width="1.2" x1="275" x2="275" y1="78" y2="128" />
-                <circle class="text-secondary/75 svg-orbit" cx="160" cy="86" r="46" stroke-dasharray="3 5" stroke-width="1.2" />
-                <path d="M 12 12 L 22 12 M 12 12 L 12 22 M 308 12 L 298 12 M 308 12 L 308 22 M 12 168 L 22 168 M 12 168 L 12 158 M 308 168 L 298 168 M 308 168 L 308 158" stroke-width="1.4" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="25" stroke="none">SYS.ISOMETRIC // 60FPS</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">Ryan.Studio 3D Agency</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                Interactive 3D agency flagship featuring rotating WebGL geometry, real-time daybed upholstery configurator, and instant project quote estimator.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Three.js</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Configurator</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">GSAP</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-primary font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- CARD 2: SOLIS Spatial Residences -->
-        <a href="https://ryanstudio-longminh.github.io/solis-3d-residences/" target="_blank" rel="noopener noreferrer" data-category="spatial"
-           class="project-card spotlight-card spotlight-gold tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>02 // THREE.JS · 360° · BIM</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-secondary/75 group-hover:text-secondary transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <rect class="opacity-40" height="114" stroke-dasharray="6 3" stroke-width="1.3" width="216" x="52" y="34" />
-                <line stroke-width="1.5" x1="142" x2="142" y1="34" y2="148" />
-                <line stroke-width="1.5" x1="142" x2="268" y1="90" y2="90" />
-                <circle class="text-primary" cx="96" cy="72" r="9" stroke-width="1.5" />
-                <circle class="text-primary" cx="96" cy="72" fill="currentColor" r="3" stroke="none" />
-                <circle cx="204" cy="62" r="9" stroke-width="1.5" />
-                <circle cx="204" cy="62" fill="currentColor" r="3" stroke="none" />
-                <circle class="text-cyan-accent" cx="204" cy="120" r="9" stroke-width="1.5" />
-                <circle class="text-cyan-accent" cx="204" cy="120" fill="currentColor" r="3" stroke="none" />
-                <path class="svg-flow opacity-65 text-primary" d="M 96 72 L 204 62 L 204 120" stroke-dasharray="4 4" stroke-width="1.2" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="24" stroke="none">SPATIAL BIM // 360° WALKTHROUGH</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-secondary transition-colors">SOLIS — 3D Spatial Residences</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                Dual Three.js architecture engine with fullscreen 360° room walkthrough, 3 dynamic daylight presets, BIM wireframe toggle, and CAD specs.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Dual Three.js</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">360° Rooms</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">BIM Wireframe</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-secondary font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- CARD 3: LUMINA Atelier Photography -->
-        <a href="https://ryanstudio-longminh.github.io/lumina-photography/" target="_blank" rel="noopener noreferrer" data-category="webgl"
-           class="project-card spotlight-card spotlight-cyan tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>03 // THREE.JS · BOKEH · BOOKING</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-cyan-accent/75 group-hover:text-cyan-accent transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <circle class="opacity-65" cx="160" cy="92" r="52" stroke-width="1.4" />
-                <circle class="svg-orbit opacity-50 text-secondary" cx="160" cy="92" r="36" stroke-dasharray="6 4" stroke-width="1.2" />
-                <polygon class="text-primary" points="160,64 186,108 134,108" stroke-width="1.3" />
-                <circle class="opacity-25" cx="76" cy="54" r="15" stroke-width="1.1" />
-                <circle class="opacity-30 text-secondary" cx="246" cy="130" r="20" stroke-width="1.1" />
-                <circle class="opacity-30" cx="236" cy="52" r="11" stroke-width="1.1" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="24" stroke="none">OPTICAL SHADER // FILM LUTS</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-cyan-accent transition-colors">LUMINA Atelier Photography</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                Optical bokeh particle shader hero, real-time film stock grading (Portra / Parisian / Silver B&amp;W), swipe lightbox, and session booking.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Optical Bokeh</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Film LUTs</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Booking UI</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-cyan-accent font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- CARD 4: ParentShorts 9:16 Studio -->
-        <a href="https://ryanstudio-longminh.github.io/parenting-shorts/" target="_blank" rel="noopener noreferrer" data-category="vector"
-           class="project-card spotlight-card tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>04 // CANVAS 2D · WEB AUDIO · TTS</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-primary/70 group-hover:text-primary transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <rect class="text-secondary" height="128" rx="8" stroke-width="1.5" width="72" x="124" y="28" />
-                <path class="svg-flow opacity-75" d="M 32 96 Q 64 56 96 96 T 160 96 T 224 96 T 288 96" stroke-dasharray="5 3" stroke-width="1.4" />
-                <path class="opacity-35 text-cyan-accent" d="M 32 96 Q 74 132 116 96 T 204 96 T 288 96" stroke-width="1.2" />
-                <circle cx="160" cy="96" fill="currentColor" r="4.5" stroke="none" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="24" stroke="none">9:16 STUDIO // WEB AUDIO + TTS</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">ParentShorts 9:16 Studio</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                3D tilted 9:16 phone stage with 4 vector character pairs, 3 animated scenes, live dynamic captions, Web Audio SFX synth, and SVG export.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">HTML5 Canvas</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Web Audio SFX</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">SVG Export</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-primary font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- CARD 5: Royal Deck Custom Playing Cards -->
-        <a href="https://ryanstudio-longminh.github.io/royal-deck-cards/" target="_blank" rel="noopener noreferrer" data-category="vector"
-           class="project-card spotlight-card spotlight-gold tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>05 // SVG · THREE.JS · VECTOR</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-secondary/75 group-hover:text-secondary transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <polygon points="122,26 206,42 182,154 98,138" stroke-width="1.6" />
-                <polygon class="opacity-45" points="130,36 196,49 176,144 110,131" stroke-dasharray="3 3" stroke-width="1" />
-                <circle class="svg-orbit text-primary" cx="152" cy="90" r="18" stroke-dasharray="2 3" stroke-width="1.2" />
-                <polygon fill="currentColor" points="152,79 159,92 145,92" stroke="none" />
-                <polygon class="opacity-65" fill="currentColor" points="152,102 159,89 145,89" stroke="none" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="24" stroke="none">3D TILT PHYSICS // BICYCLE SVG</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-secondary transition-colors">Royal Deck — Suitless Cards</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                3D perspective card tilt &amp; flip stage with gold particle dust, 4-color suitless K/Q/J/A Bicycle filigree generator, 2× zoom, and raw SVG export.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">3D Tilt &amp; Flip</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">SVG Engine</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Gold Particles</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-secondary font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- CARD 6: KINETIC Streetwear 3D Lab -->
-        <a href="https://ryanstudio-longminh.github.io/kinetic-streetwear/" target="_blank" rel="noopener noreferrer" data-category="webgl"
-           class="project-card spotlight-card spotlight-cyan tilt-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group cursor-pointer">
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-              <span>06 // THREE.JS · 3D GARMENT · LAB</span>
-              <span class="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>LIVE
-              </span>
-            </div>
-            <div class="w-full h-44 rounded-xl bg-surface-container-lowest border border-white/[0.05] relative overflow-hidden flex items-center justify-center p-3">
-              <svg class="w-full h-full text-cyan-accent/75 group-hover:text-cyan-accent transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 320 180">
-                <path d="M 130 48 L 190 48 L 214 82 L 188 144 L 132 144 L 106 82 Z" stroke-width="1.6" />
-                <path class="text-primary" d="M 142 48 Q 160 72 178 48" stroke-width="1.3" />
-                <line class="opacity-35" stroke-dasharray="3 3" stroke-width="1" x1="160" x2="160" y1="68" y2="144" />
-                <circle cx="64" cy="76" fill="#34D399" r="5.5" stroke="none" />
-                <circle cx="64" cy="96" fill="#E2C792" r="5.5" stroke="none" />
-                <circle cx="64" cy="116" fill="#22D3EE" r="5.5" stroke="none" />
-                <text class="font-mono text-[8px] tracking-widest uppercase" fill="currentColor" x="24" y="24" stroke="none">3D GARMENT LAB // 480GSM HOODIE</text>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-headline font-bold text-xl text-on-surface group-hover:text-cyan-accent transition-colors">KINETIC — Streetwear 3D Lab</h3>
-              <p class="font-body text-sm text-on-surface-variant mt-2 leading-relaxed">
-                Real-time 360° Three.js 480GSM heavyweight hoodie customizer with 4 colorways, 3 chest logo styles, wireframe inspector, and live drop clock.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 pt-2 border-t border-white/[0.06]">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">3D Hoodie</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Live Swatches</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-on-surface-variant uppercase">Wireframe FX</span>
-            </div>
-            <div class="inline-flex items-center justify-between text-cyan-accent font-mono text-xs font-semibold pt-1">
-              <span>Launch Live Build</span>
-              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         4. CORE CAPABILITIES & ARCHITECTURE STRIP (#capabilities)
-         ======================================================================= -->
-    <section id="capabilities" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 border-t border-white/[0.06]">
-      <div class="flex flex-col gap-2 mb-8 reveal-up">
-        <span class="font-mono text-xs text-secondary uppercase tracking-widest">02 // TECHNICAL ARCHITECTURE</span>
-        <h2 class="font-headline font-bold text-2xl sm:text-3xl text-on-surface uppercase tracking-tight">End-to-End Execution Stack</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="spotlight-card reveal-up rounded-2xl p-5 flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[20px]">deployed_code</span>
-          </div>
-          <h3 class="font-headline font-bold text-base text-on-surface">Interactive 3D &amp; WebGL</h3>
-          <p class="font-body text-sm text-on-surface-variant leading-relaxed">Custom Three.js configurators, 360° spatial walkthroughs, shader effects &amp; smooth 60fps mobile rendering.</p>
-        </div>
-        <div class="spotlight-card spotlight-gold reveal-up rounded-2xl p-5 flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
-            <span class="material-symbols-outlined text-[20px]">palette</span>
-          </div>
-          <h3 class="font-headline font-bold text-base text-on-surface">Design Systems &amp; Motion</h3>
-          <p class="font-body text-sm text-on-surface-variant leading-relaxed">Editorial typography, glassmorphism, micro-interactions, GSAP choreography &amp; responsive layouts.</p>
-        </div>
-        <div class="spotlight-card spotlight-cyan reveal-up rounded-2xl p-5 flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-cyan-accent/15 border border-cyan-accent/30 flex items-center justify-center text-cyan-accent">
-            <span class="material-symbols-outlined text-[20px]">terminal</span>
-          </div>
-          <h3 class="font-headline font-bold text-base text-on-surface">Python &amp; Data Automation</h3>
-          <p class="font-body text-sm text-on-surface-variant leading-relaxed">FastAPI scrapers, ETL pipelines, Playwright test automation, clean Excel/CSV reporting &amp; AI bots.</p>
-        </div>
-        <div class="spotlight-card reveal-up rounded-2xl p-5 flex flex-col gap-3">
-          <div class="w-10 h-10 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
-          </div>
-          <h3 class="font-headline font-bold text-base text-on-surface">Zero-Risk Prototype First</h3>
-          <p class="font-body text-sm text-on-surface-variant leading-relaxed">Receive a deployed, clickable live build within 24–48 hours before paying — inspect every detail yourself.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         5. ENGINEERING REPOSITORIES (#engineering)
-         ======================================================================= -->
-    <section id="engineering" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-20 border-t border-white/[0.06] flex flex-col gap-8">
-      <div class="flex flex-col gap-2 reveal-up">
-        <span class="font-mono text-xs text-primary uppercase tracking-widest">03 // OPEN SOURCE &amp; AUTOMATION ENGINES</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface uppercase tracking-tight">Python Pipelines &amp; TypeScript Toolkits</h2>
-        <p class="font-body text-base text-on-surface-variant max-w-xl">
-          Production-tested automation tools, multi-viewport visual QA scripts, and modular Three.js configurator kits on GitHub.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Repo 1 -->
-        <a href="https://github.com/ryanstudio-longminh/fastapi-lead-scraper-pipeline" target="_blank" rel="noopener noreferrer"
-           class="spotlight-card reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[20px] text-primary">terminal</span>
-                <span class="font-mono text-[11px] text-outline uppercase tracking-wider">PYTHON · FASTAPI</span>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">open_in_new</span>
-            </div>
-            <h3 class="font-mono font-bold text-base sm:text-lg text-on-surface group-hover:text-primary transition-colors">fastapi-lead-scraper-pipeline</h3>
-            <p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              HTML lead and pricing extractor with URL deduplication, clean schema normalization, unit tests, and automated CSV/JSON/XLSX export.
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] font-mono text-[11px] text-outline">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Python 3.11+</span>
-            <span class="text-primary font-semibold">VIEW CODE ↗</span>
-          </div>
-        </a>
-
-        <!-- Repo 2 -->
-        <a href="https://github.com/ryanstudio-longminh/playwright-qa-visual-audit" target="_blank" rel="noopener noreferrer"
-           class="spotlight-card spotlight-gold reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[20px] text-secondary">flaky</span>
-                <span class="font-mono text-[11px] text-outline uppercase tracking-wider">PYTHON · PLAYWRIGHT</span>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-secondary transition-colors">open_in_new</span>
-            </div>
-            <h3 class="font-mono font-bold text-base sm:text-lg text-on-surface group-hover:text-secondary transition-colors">playwright-qa-visual-audit</h3>
-            <p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Multi-viewport (1440px / 768px / 390px) automated visual audit CLI capturing console errors, broken assets, and horizontal overflow checks.
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] font-mono text-[11px] text-outline">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span> Playwright QA</span>
-            <span class="text-secondary font-semibold">VIEW CODE ↗</span>
-          </div>
-        </a>
-
-        <!-- Repo 3 -->
-        <a href="https://github.com/ryanstudio-longminh/threejs-product-configurator-kit" target="_blank" rel="noopener noreferrer"
-           class="spotlight-card spotlight-cyan reveal-up rounded-2xl p-6 flex flex-col justify-between gap-5 group">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[20px] text-cyan-accent">view_in_ar</span>
-                <span class="font-mono text-[11px] text-outline uppercase tracking-wider">TYPESCRIPT · THREE.JS</span>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-cyan-accent transition-colors">open_in_new</span>
-            </div>
-            <h3 class="font-mono font-bold text-base sm:text-lg text-on-surface group-hover:text-cyan-accent transition-colors">threejs-product-configurator-kit</h3>
-            <p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Lightweight TypeScript state &amp; PBR swatch preset engine for 60fps Three.js interactive 3D configurators and BIM wireframe mode toggles.
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] font-mono text-[11px] text-outline">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-accent"></span> TypeScript</span>
-            <span class="text-cyan-accent font-semibold">VIEW CODE ↗</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         6. CONVERSION CONTACT TERMINAL (#contact)
-         ======================================================================= -->
-    <section id="contact" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-20">
-      <div class="spotlight-card reveal-up rounded-2xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/10 rounded-full blur-[110px] pointer-events-none"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
-          <!-- Left -->
-          <div class="lg:col-span-7 flex flex-col gap-5">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-              <span class="font-mono text-xs text-primary uppercase tracking-widest font-semibold">AVAILABLE NOW · RESPONSE UNDER 4 HOURS</span>
-            </div>
-            <h2 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface uppercase tracking-tight">
-              Ready to ship your interactive flagship?
-            </h2>
-            <p class="font-body text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
-              Send your brief or reference link — I build and deploy a clickable live demo first. Only pay when you love the result.
-            </p>
-
-            <!-- CTA Actions -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="https://contra.com/long_minh_4k8upqa7" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(52,211,153,0.28)] hover:scale-[1.02]">
-                <span>Hire on Contra</span>
-                <span class="material-symbols-outlined text-[16px]">north_east</span>
-              </a>
-              <a href="https://wa.me/84917016522" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-container-high border border-white/[0.08] hover:border-primary/40 text-on-surface font-mono text-xs font-medium uppercase tracking-wider transition-all">
-                <span>WhatsApp Chat</span>
-                <span class="material-symbols-outlined text-[16px] text-primary">chat</span>
-              </a>
-              <button type="button" id="copy-email-btn" onclick="window.copyEmailAddress()"
-                      class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-container border border-white/[0.08] hover:border-secondary/50 text-on-surface font-mono text-xs font-medium uppercase tracking-wider transition-all cursor-pointer">
-                <span class="material-symbols-outlined text-[16px] text-primary" id="copy-icon">content_copy</span>
-                <span id="copy-text">Copy Email</span>
-              </button>
-            </div>
-
-            <!-- Verified Social Row -->
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 pt-3 font-mono text-xs uppercase tracking-wider">
-              <span class="text-outline">Direct Channels:</span>
-              <a href="https://github.com/ryanstudio-longminh" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">GitHub</a>
-              <span class="text-white/20">·</span>
-              <a href="https://contra.com/long_minh_4k8upqa7" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">Contra</a>
-              <span class="text-white/20">·</span>
-              <a href="https://www.linkedin.com/in/long-minh-7bb725452/" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">LinkedIn</a>
-              <span class="text-white/20">·</span>
-              <a href="https://www.facebook.com/profile.php?id=61594684896797" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">Facebook</a>
-              <span class="text-white/20">·</span>
-              <a href="https://www.instagram.com/longminh8553/" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">Instagram</a>
-              <span class="text-white/20">·</span>
-              <a href="https://wa.me/84917016522" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors">WhatsApp</a>
-            </div>
-          </div>
-
-          <!-- Right Telemetry Terminal -->
-          <div class="lg:col-span-5 flex flex-col justify-between gap-4 p-5 rounded-xl bg-surface-container-lowest/85 border border-white/[0.06]">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between font-mono text-[11px] text-outline">
-                <span>LOCAL DISPATCH TERMINAL</span>
-                <span class="text-primary font-semibold">SGN // GMT+7</span>
-              </div>
-              <div class="p-3.5 rounded-lg bg-surface-container-low border border-white/[0.05] flex items-center justify-between gap-3">
-                <div>
-                  <span class="block font-mono text-[10px] text-outline uppercase">HQ Location</span>
-                  <span class="font-headline font-semibold text-base text-on-surface">Ho Chi Minh City, VN</span>
-                </div>
-                <div class="text-right">
-                  <span class="block font-mono text-[10px] text-outline uppercase">Local Time</span>
-                  <span id="live-hcmc-time" class="font-mono text-sm text-primary font-bold">--:--:-- ICT</span>
-                </div>
-              </div>
-            </div>
-
-            <ul class="flex flex-col gap-2 font-body text-sm text-on-surface-variant">
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
-                <span>Responsive 3D WebGL (Desktop, Tablet &amp; Mobile)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
-                <span>Clean, portable HTML/TypeScript &amp; Vanilla Three.js</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
-                <span>Direct email, WhatsApp/Zalo (+84 917 016 522) support</span>
-              </li>
-            </ul>
-
-            <a href="mailto:longminh8553@gmail.com"
-               class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/[0.06] text-center transition-colors">
-              <span class="font-mono text-xs text-outline uppercase">Direct Dispatch: </span>
-              <span class="font-mono text-xs text-secondary font-semibold">longminh8553@gmail.com</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =========================================================================
-       FOOTER
-       ========================================================================= -->
-  <footer class="relative z-10 w-full bg-surface-container-lowest border-t border-white/[0.07] py-12">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col gap-8">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-        <div class="md:col-span-5 flex flex-col gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-7 h-7 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[15px]">deployed_code</span>
-            </div>
-            <span class="font-headline font-bold text-base tracking-tight text-on-surface uppercase">RYAN.STUDIO</span>
-          </div>
-          <p class="font-body text-sm text-on-surface-variant max-w-sm">
-            Multidisciplinary digital studio engineering interactive 3D WebGL experiences, modern UI architectures, and Python automation systems.
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-emerald-500/10 text-emerald-300">Three.js</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-cyan-500/10 text-cyan-300">WebGL</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-teal-500/10 text-teal-300">WebAR</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-emerald-400 group-hover:text-emerald-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/ryan-studio-3d/">
+<span>EXPLORE BUILD</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">SHADERS / GLSL</span>
+</div>
+</article>
+<!-- Card 2: SOLIS 3D Spatial Residences -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(99,102,241,0.35)] relative" data-category="webgl spatial">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-indigo-600/30 via-purple-900/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated Architectural Wireframe -->
+<svg class="w-36 h-36 opacity-75 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-700 ease-out" fill="none" viewbox="0 0 160 160">
+<path d="M80 20 L135 50 L135 110 L80 140 L25 110 L25 50 Z" stroke="#818CF8" stroke-dasharray="3 3" stroke-width="1.2"></path>
+<!-- Architectural Floors -->
+<path d="M25 50 L80 80 L135 50" stroke="#C084FC" stroke-width="1.5"></path>
+<path d="M25 75 L80 105 L135 75" stroke="#818CF8" stroke-width="1.2"></path>
+<path d="M25 100 L80 130 L135 100" opacity="0.6" stroke="#818CF8" stroke-width="1.2"></path>
+<line stroke="#E879F9" stroke-width="1.5" x1="80" x2="80" y1="20" y2="140"></line>
+<circle cx="80" cy="80" fill="#E879F9" r="4"></circle>
+<!-- Spatial Ray Sun -->
+<circle cx="125" cy="35" r="9" stroke="#F472B6" stroke-dasharray="2 2" stroke-width="1"></circle>
+<circle cx="125" cy="35" fill="#F472B6" r="4"></circle>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-ping"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-indigo-300">SPATIAL BIM</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_02 // RAYMARCH
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-indigo-300 transition-colors">
+              SOLIS 3D Residences
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2025</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Interactive 3D real estate configurator with spatial audio, dynamic sunlight raymarching, and CAD BIM synchronization.
           </p>
-        </div>
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-indigo-500/10 text-indigo-300">Three.js</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-purple-500/10 text-purple-300">BIM</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-fuchsia-500/10 text-fuchsia-300">GLSL</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-indigo-400 group-hover:text-indigo-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/solis-3d/">
+<span>LAUNCH SPATIAL</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">CAD / AUDIO SYNC</span>
+</div>
+</article>
+<!-- Card 3: LUMINA Photography -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.3)] relative" data-category="webgl vector">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-500/30 via-orange-950/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated Camera Aperture Ring Graphic -->
+<svg class="w-36 h-36 opacity-75 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-700 ease-out" fill="none" viewbox="0 0 160 160">
+<circle cx="80" cy="80" r="55" stroke="#FBBF24" stroke-dasharray="6 3" stroke-width="1.5"></circle>
+<circle cx="80" cy="80" r="32" stroke="#F59E0B" stroke-width="2"></circle>
+<!-- Aperture Blades -->
+<path d="M80 48 L105 70" stroke="#FDE68A" stroke-width="1.5"></path>
+<path d="M105 70 L95 105" stroke="#FDE68A" stroke-width="1.5"></path>
+<path d="M95 105 L65 110" stroke="#FDE68A" stroke-width="1.5"></path>
+<path d="M65 110 L55 85" stroke="#FDE68A" stroke-width="1.5"></path>
+<path d="M55 85 L80 48" stroke="#FDE68A" stroke-width="1.5"></path>
+<circle cx="80" cy="80" fill="#F59E0B" fill-opacity="0.8" r="6"></circle>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-amber-300">CASE STUDY</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_03 // OPTICS
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-amber-300 transition-colors">
+              LUMINA Visuals
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2024</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Ultra-fast visual portfolio utilizing smooth scroll physics, custom GLSL chromatic aberration, and seamless lightbox transitions.
+          </p>
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-amber-500/10 text-amber-300">GSAP</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-yellow-500/10 text-yellow-300">Lightbox</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-orange-500/10 text-orange-300">WebGL</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-amber-400 group-hover:text-amber-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/lumina-photography/">
+<span>VIEW CASE</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">KINETIC PHYSICS</span>
+</div>
+</article>
+<!-- Card 4: ParentShorts Video Studio -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(244,63,94,0.3)] relative" data-category="vector spatial">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-rose-500/30 via-pink-900/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated Waveform Vector Timeline -->
+<svg class="w-40 h-28 opacity-75 group-hover:opacity-100 transition-all duration-700 ease-out" fill="none" viewbox="0 0 180 120">
+<!-- Grid Matrix lines -->
+<line stroke="#FB7185" stroke-dasharray="2 4" stroke-width="1.2" x1="10" x2="170" y1="60" y2="60"></line>
+<!-- Waveform bars -->
+<rect fill="#FDA4AF" height="30" rx="2" width="4" x="25" y="45"></rect>
+<rect fill="#FB7185" height="60" rx="2" width="4" x="35" y="30"></rect>
+<rect fill="#F43F5E" height="40" rx="2" width="4" x="45" y="40"></rect>
+<rect fill="#E11D48" height="80" rx="2" width="4" x="55" y="20"></rect>
+<rect fill="#FB7185" height="50" rx="2" width="4" x="65" y="35"></rect>
+<rect fill="#FDA4AF" height="90" rx="2" width="4" x="75" y="15"></rect>
+<rect fill="#F43F5E" height="40" rx="2" width="4" x="85" y="40"></rect>
+<rect fill="#FDA4AF" height="70" rx="2" width="4" x="95" y="25"></rect>
+<rect fill="#E11D48" height="44" rx="2" width="4" x="105" y="38"></rect>
+<rect fill="#FB7185" height="20" rx="2" width="4" x="115" y="50"></rect>
+<rect fill="#FDA4AF" height="56" rx="2" width="4" x="125" y="32"></rect>
+<rect fill="#F43F5E" height="32" rx="2" width="4" x="135" y="44"></rect>
+<rect fill="#FB7185" height="16" rx="2" width="4" x="145" y="52"></rect>
+<!-- Playhead needle -->
+<line stroke="#FFFFFF" stroke-width="1.5" x1="77" x2="77" y1="5" y2="115"></line>
+<polygon fill="#FFFFFF" points="73,5 81,5 77,12"></polygon>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-rose-300">LIVE AUDIO</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_04 // FREQ_DSP
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-rose-300 transition-colors">
+              ParentShorts Studio
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2024</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Dynamic motion studio platform with procedural waveform visualizers, interactive video reels, and high-framerate sound design.
+          </p>
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-rose-500/10 text-rose-300">Animation</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-pink-500/10 text-pink-300">SFX</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-red-500/10 text-red-300">Web Audio</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-rose-400 group-hover:text-rose-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/parentshorts-studio/">
+<span>OPEN STUDIO</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">WEBAUDIO DSP</span>
+</div>
+</article>
+<!-- Card 5: Royal Deck Playing Cards -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.25)] relative" data-category="vector webgl">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-amber-600/30 via-emerald-950/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated Luxury Spades Vector Motif -->
+<svg class="w-36 h-36 opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" fill="none" viewbox="0 0 160 160">
+<!-- Golden Card Outer Box -->
+<rect height="120" rx="10" stroke="#F59E0B" stroke-dasharray="4 2" stroke-width="1.4" width="76" x="42" y="20"></rect>
+<!-- Ace of Spades Luxury Geometry -->
+<path d="M80 50 C70 68 52 76 52 92 C52 104 62 110 72 108 C75 107 77 104 80 100 C83 104 85 107 88 108 C98 110 108 104 108 92 C108 76 90 68 80 50 Z" fill="#10B981" fill-opacity="0.15" stroke="#34D399" stroke-width="1.8"></path>
+<path d="M78 100 L72 116 L88 116 L82 100 Z" fill="#34D399"></path>
+<!-- Crown / Filigree accent -->
+<circle cx="80" cy="40" fill="#FBBF24" r="3"></circle>
+<circle cx="50" cy="32" fill="#F59E0B" r="2"></circle>
+<circle cx="110" cy="32" fill="#F59E0B" r="2"></circle>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-emerald-300">INTERACTIVE</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_05 // SVG_3D
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-emerald-300 transition-colors">
+              Royal Deck Vectors
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2024</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Intricate luxury vector art collection featuring micro-animated SVG linework, metallic foil shaders, and 3D card tilt physics.
+          </p>
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-emerald-500/10 text-emerald-300">Vector SVG</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-amber-500/10 text-amber-300">Interactive</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-teal-500/10 text-teal-300">CSS 3D</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-emerald-400 group-hover:text-emerald-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/royal-deck/">
+<span>INSPECT FOIL</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">TILT GYRO</span>
+</div>
+</article>
+<!-- Card 6: KINETIC Streetwear 3D Lab -->
+<article class="project-card group rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 backdrop-blur-xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_-10px_rgba(6,182,212,0.35)] relative" data-category="webgl spatial">
+<div class="flex flex-col">
+<!-- Thumbnail Header Area -->
+<div class="h-52 w-full rounded-xl relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-cyan-500/30 via-blue-900/40 to-zinc-950 mb-5 group-hover:scale-[1.01] transition-transform duration-500">
+<!-- Simulated Cyber Garment Wireframe -->
+<svg class="w-36 h-36 opacity-75 group-hover:opacity-100 group-hover:rotate-6 transition-all duration-700 ease-out" fill="none" viewbox="0 0 160 160">
+<!-- Hoodie / Armor Wireframe Topology -->
+<path d="M50 40 L80 25 L110 40 L135 65 L118 78 L105 58 L105 130 L55 130 L55 58 L42 78 L25 65 Z" stroke="#22D3EE" stroke-width="1.4"></path>
+<path d="M65 40 Q80 55 95 40" stroke="#06B6D4" stroke-width="1.5"></path>
+<line stroke="#38BDF8" stroke-dasharray="3 3" stroke-width="1.2" x1="80" x2="80" y1="52" y2="130"></line>
+<!-- Cloth Stress Lines -->
+<path d="M55 75 Q80 85 105 75" opacity="0.6" stroke="#06B6D4" stroke-width="1"></path>
+<path d="M55 98 Q80 110 105 98" opacity="0.6" stroke="#06B6D4" stroke-width="1"></path>
+<circle cx="80" cy="25" fill="#67E8F9" r="3"></circle>
+<circle cx="50" cy="40" fill="#67E8F9" r="3"></circle>
+<circle cx="110" cy="40" fill="#67E8F9" r="3"></circle>
+</svg>
+<!-- Status Pill Top Right -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+<span class="font-mono text-[9px] font-semibold tracking-wider text-cyan-300">PHYSICS LAB</span>
+</div>
+<!-- Version Tag Top Left -->
+<span class="absolute top-3 left-3 font-mono text-[9px] tracking-widest text-zinc-500 bg-zinc-950/60 px-2 py-0.5 rounded">
+              MOD_06 // CLOTH_SIM
+            </span>
+</div>
+<!-- Project Title & Classification -->
+<div class="flex items-baseline justify-between mb-2">
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-cyan-300 transition-colors">
+              KINETIC 3D Garment
+            </h3>
+<span class="font-mono text-[10px] text-zinc-500 tracking-wider">2025</span>
+</div>
+<!-- Description -->
+<p class="text-zinc-400 text-xs sm:text-sm font-light leading-relaxed mb-4">
+            Real-time cloth physics simulation and interactive 3D digital apparel customization lab built for modern e-commerce.
+          </p>
+<!-- Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-cyan-500/10 text-cyan-300">Three.js</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-sky-500/10 text-sky-300">Fashion</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-blue-500/10 text-blue-300">Physics</span>
+</div>
+</div>
+<!-- Footer Action CTA -->
+<div class="pt-3 flex items-center justify-between">
+<a class="text-cyan-400 group-hover:text-cyan-300 font-mono text-xs tracking-wider flex items-center gap-1.5 transition-all" href="https://ryanstudio-longminh.github.io/portfolio/kinetic-streetwear/">
+<span>ENTER LAB</span>
+<span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<span class="font-mono text-[10px] text-zinc-600 uppercase">GPU PARTICLES</span>
+</div>
+</article>
+</div>
+<!-- Section Telemetry Bar / Statistics Footer -->
+<div class="mt-14 w-full rounded-2xl bg-zinc-900/60 backdrop-blur-md px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-zinc-400">
+<!-- Telemetry Status Item 1 -->
+<div class="flex items-center gap-3">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="tracking-widest uppercase">SYSTEM.READY // 06 ARCHIVED BUILDS</span>
+</div>
+<!-- Telemetry Status Item 2 -->
+<div class="hidden md:flex items-center gap-2 text-zinc-500">
+<span class="material-symbols-outlined text-xs text-emerald-400">speed</span>
+<span>ALL EXPERIENCES 60FPS SYNCHRONIZED</span>
+</div>
+<!-- External Lab Link Action -->
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-1.5 text-zinc-300 hover:text-emerald-300 transition-colors group" href="https://github.com/ryanstudio-longminh">
+<span class="tracking-wider">GITHUB.COM/RYAN-STUDIO-LAB</span>
+<span class="material-symbols-outlined text-xs transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Interactive Filtering & Microinteraction Script -->
+<script>
+    (function initPortfolioFilters() {
+      const filterButtons = document.querySelectorAll('#filter-container .filter-btn');
+      const projectCards = document.querySelectorAll('#projects-grid .project-card');
 
-        <div class="md:col-span-3 flex flex-col gap-2">
-          <span class="font-mono text-[11px] text-outline uppercase tracking-wider mb-1">Navigation</span>
-          <a href="#work" class="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">Live 3D Systems</a>
-          <a href="#capabilities" class="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">Technical Stack</a>
-          <a href="#engineering" class="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">GitHub Open Source</a>
-          <a href="#contact" class="font-body text-sm text-on-surface-variant hover:text-primary transition-colors">Start a Project</a>
-        </div>
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
 
-        <div class="md:col-span-4 flex flex-col gap-2">
-          <span class="font-mono text-[11px] text-outline uppercase tracking-wider mb-1">Social &amp; Freelance Profiles</span>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://contra.com/long_minh_4k8upqa7" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">Contra ↗</a>
-            <a href="https://github.com/ryanstudio-longminh" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/long-minh-7bb725452/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">LinkedIn ↗</a>
-            <a href="https://www.facebook.com/profile.php?id=61594684896797" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">Facebook ↗</a>
-            <a href="https://www.instagram.com/longminh8553/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">Instagram ↗</a>
-            <a href="https://wa.me/84917016522" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-white/[0.06] hover:border-primary/40 hover:text-primary text-on-surface-variant font-mono text-xs transition-all">WhatsApp ↗</a>
-          </div>
-        </div>
-      </div>
+          // Style active pill state
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-emerald-500', 'text-zinc-950', 'shadow-[0_0_20px_rgba(16,185,129,0.45)]');
+            b.classList.add('text-zinc-400', 'bg-transparent');
+          });
 
-      <div class="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-outline">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-          <span>SYS STATUS: OPERATIONAL · HO CHI MINH CITY (GMT+7)</span>
-        </div>
-        <div>© 2026 LONG MINH — RYAN.STUDIO</div>
-      </div>
+          btn.classList.remove('text-zinc-400', 'bg-transparent');
+          btn.classList.add('bg-emerald-500', 'text-zinc-950', 'shadow-[0_0_20px_rgba(16,185,129,0.45)]');
+
+          // Filter card transitions
+          projectCards.forEach(card => {
+            const cardCategories = card.getAttribute('data-category') || '';
+            if (filter === 'all' || cardCategories.includes(filter)) {
+              card.style.display = 'flex';
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+              }, 30);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.97)';
+              setTimeout(() => {
+                card.style.display = 'none';
+              }, 200);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</div>
+</section>
+
+<section id="contact" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20">
+<div class="flex flex-col w-full text-zinc-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+<!-- Top Section Header -->
+<div class="w-full flex flex-col items-center text-center mb-12 sm:mb-16">
+<!-- Eyebrow Telemetry Badge -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-950/40 text-emerald-400 font-mono text-xs tracking-widest uppercase shadow-sm mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span>// 03. SECURE_UPLINK // INITIATE TRANSMISSION</span>
+</div>
+<!-- Main Title -->
+<h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-5 font-headline">
+      Get In <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(16,185,129,0.35)]">Touch</span>
+</h1>
+<!-- Subtitle -->
+<p class="max-w-2xl text-sm sm:text-base text-zinc-400 leading-relaxed font-body">
+      Direct transmission channel for high-fidelity 3D WebGL, generative interfaces, and custom AI automated pipelines. Available for select Q2/Q3 engagements.
+    </p>
+</div>
+<!-- Two-Column Terminal & Contact Workspace Layout -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
+<!-- LEFT COLUMN: Interactive CLI / Cyber Terminal -->
+<div class="lg:col-span-6 w-full flex flex-col rounded-xl bg-slate-950/80 backdrop-blur-xl shadow-xl overflow-hidden relative group">
+<!-- Glow ambient backdrops inside terminal card -->
+<div class="absolute -top-24 -left-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Window Chrome Bar -->
+<div class="w-full px-4 py-3 bg-slate-900/90 flex items-center justify-between select-none">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-rose-500/80 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>
+<span class="w-3 h-3 rounded-full bg-amber-400/80 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
+<span class="w-3 h-3 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+</div>
+<div class="font-mono text-[11px] text-zinc-400 tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-emerald-400">terminal</span>
+<span>bash ryan-terminal --ssl-active [PORT 4433]</span>
+</div>
+<div class="text-[10px] font-mono text-zinc-600 uppercase tracking-widest hidden sm:block">TTY1</div>
+</div>
+<!-- Terminal Body Content -->
+<div class="p-6 font-mono text-xs sm:text-sm flex flex-col gap-4 text-zinc-300 relative z-10 leading-relaxed">
+<!-- Boot Lines -->
+<div class="flex flex-col gap-1 text-emerald-400/90">
+<div class="flex items-center gap-2">
+<span class="text-emerald-500">&gt;</span>
+<span class="text-zinc-300">initiating_contact_protocol...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-emerald-500">&gt;</span>
+<span class="text-zinc-400">STATUS:</span>
+<span class="text-emerald-300 font-semibold px-1.5 py-0.5 rounded bg-emerald-950/60">200_OK // RYAN.STUDIO_AVAILABLE</span>
+</div>
+<div class="flex items-center gap-2 text-zinc-400">
+<span class="text-emerald-500">&gt;</span>
+<span>LOCATION: Ho Chi Minh City, Vietnam</span>
+<span class="text-cyan-400/80">[21.0285° N, 105.8542° E]</span>
+</div>
+<div class="flex items-center gap-2 text-zinc-400">
+<span class="text-emerald-500">&gt;</span>
+<span class="text-zinc-300">Send a message to start a project</span>
+</div>
+</div>
+<!-- Telemetry Divider / Visual separator -->
+<div class="w-full h-px bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-transparent my-1"></div>
+<!-- Formatted Interactive Contact Endpoints -->
+<div class="flex flex-col gap-2.5">
+<!-- EMAIL Entry -->
+<div class="group/item flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/80 transition-all duration-200">
+<div class="flex items-center gap-3">
+<span class="text-cyan-400 font-bold tracking-wider text-[11px]">[EMAIL]</span>
+<a class="text-zinc-200 hover:text-emerald-300 transition-colors font-medium" href="mailto:longminh8553@gmail.com">longminh8553@gmail.com</a>
+</div>
+<button class="mt-2 sm:mt-0 self-start sm:self-auto text-[10px] px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-950 text-zinc-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer" onclick="navigator.clipboard.writeText('longminh8553@gmail.com'); this.innerText='COPIED!';">
+<span class="material-symbols-outlined text-xs">content_copy</span>
+<span>COPY</span>
+</button>
+</div>
+<!-- WHATSAPP Entry -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/80 transition-all duration-200">
+<div class="flex items-center gap-3">
+<span class="text-emerald-400 font-bold tracking-wider text-[11px]">[WHATSAPP]</span>
+<a class="text-zinc-200 hover:text-emerald-300 transition-colors font-medium" href="https://wa.me/84917016522" rel="noopener noreferrer" target="_blank">+84 917 016 522</a>
+</div>
+<span class="mt-2 sm:mt-0 self-start sm:self-auto text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold tracking-wider">
+              FASTEST RESPONSE
+            </span>
+</div>
+<!-- CONTRA Entry -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/80 transition-all duration-200">
+<div class="flex items-center gap-3 min-w-0">
+<span class="text-cyan-400 font-bold tracking-wider text-[11px]">[CONTRA]</span>
+<a class="text-zinc-200 hover:text-emerald-300 transition-colors truncate font-medium" href="https://contra.com/long_minh_4k8upqa7" rel="noopener noreferrer" target="_blank">contra.com/long_minh_4k8upqa7</a>
+</div>
+<span class="mt-2 sm:mt-0 self-start sm:self-auto text-[9px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold tracking-wider">
+              VERIFIED PRO
+            </span>
+</div>
+<!-- GITHUB Entry -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800/80 transition-all duration-200">
+<div class="flex items-center gap-3">
+<span class="text-teal-400 font-bold tracking-wider text-[11px]">[GITHUB]</span>
+<a class="text-zinc-200 hover:text-emerald-300 transition-colors font-medium" href="https://github.com/ryanstudio-longminh" rel="noopener noreferrer" target="_blank">github.com/ryanstudio-longminh</a>
+</div>
+<a class="mt-2 sm:mt-0 self-start sm:self-auto text-[10px] text-zinc-500 hover:text-zinc-300 transition-colors flex items-center gap-1" href="https://github.com/ryanstudio-longminh" rel="noopener noreferrer" target="_blank">
+<span>EXPLORE</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Interactive Terminal Input Prompt -->
+<div class="mt-3 p-3 rounded-lg bg-slate-950 flex items-center gap-2 text-zinc-400">
+<span class="text-emerald-400 font-semibold">ryan@studio:~$</span>
+<span class="text-zinc-100 flex-1 truncate font-mono">system.uplink --ready</span>
+<span class="inline-block w-2.5 h-4 bg-emerald-400 animate-pulse"></span>
+</div>
+<!-- Terminal Stats Footer -->
+<div class="mt-2 pt-3 flex flex-wrap items-center justify-between text-[10px] text-zinc-500 tracking-wider">
+<div class="flex items-center gap-2">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>LATENCY: 14ms</span>
+</div>
+<span>ENCRYPTION: AES-256-GCM</span>
+<span>UPTIME: 99.98%</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Glass Contact Form Panel -->
+<div class="lg:col-span-6 w-full flex flex-col rounded-xl bg-slate-950/80 backdrop-blur-xl shadow-xl p-6 sm:p-8 relative">
+<!-- Gradient ambient spot inside card -->
+<div class="absolute -top-16 -right-16 w-48 h-48 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Form Header -->
+<div class="flex items-center justify-between mb-6 pb-4 bg-transparent">
+<div>
+<span class="text-xs font-mono text-emerald-400 tracking-widest uppercase block mb-1">TRANSMISSION PORTAL</span>
+<h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight font-headline">Send Direct Message</h2>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 text-[10px] font-mono text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span>[STATUS: READY]</span>
+</div>
+</div>
+<!-- Form Elements -->
+<form class="flex flex-col gap-4" onsubmit="event.preventDefault(); const btn=document.getElementById('submitBtn'); btn.innerText='TRANSMITTING...'; setTimeout(()=&gt;{btn.innerText='PACKET TRANSMITTED ✓'; btn.classList.add('from-emerald-400','to-emerald-600');}, 800);">
+<!-- Field 1: Name -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-mono text-zinc-400 tracking-wider flex items-center justify-between">
+<span>// 01. IDENTIFIER / NAME</span>
+<span class="text-[10px] text-zinc-600">REQ</span>
+</label>
+<input class="w-full px-4 py-3 rounded-lg bg-slate-900/90 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:bg-slate-900 transition-all font-body" placeholder="e.g. Satoshi Nakamoto or Studio Name" required="" type="text"/>
+</div>
+<!-- Field 2: Email -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-mono text-zinc-400 tracking-wider flex items-center justify-between">
+<span>// 02. RETURN_ADDRESS / EMAIL</span>
+<span class="text-[10px] text-zinc-600">REQ</span>
+</label>
+<input class="w-full px-4 py-3 rounded-lg bg-slate-900/90 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:bg-slate-900 transition-all font-body" placeholder="e.g. client@company.com" required="" type="email"/>
+</div>
+<!-- Field 3: Project Type -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-mono text-zinc-400 tracking-wider flex items-center justify-between">
+<span>// 03. ARCHITECTURE_SCOPE</span>
+<span class="text-[10px] text-zinc-600">SELECT</span>
+</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-lg bg-slate-900/90 text-zinc-200 text-sm appearance-none focus:outline-none focus:bg-slate-900 transition-all cursor-pointer font-body">
+<option class="bg-slate-950 text-zinc-200" value="webgl">3D WebGL / Three.js Experience</option>
+<option class="bg-slate-950 text-zinc-200" value="spatial">Spatial UI &amp; Design System</option>
+<option class="bg-slate-950 text-zinc-200" value="automation">Python &amp; AI Automation Pipeline</option>
+<option class="bg-slate-950 text-zinc-200" value="custom">Full-Stack Custom Creative Build</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-emerald-400">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Field 4: Message -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-mono text-zinc-400 tracking-wider flex items-center justify-between">
+<span>// 04. TRANSMISSION_PAYLOAD</span>
+<span class="text-[10px] text-zinc-600">REQ</span>
+</label>
+<textarea class="w-full px-4 py-3 rounded-lg bg-slate-900/90 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:bg-slate-900 transition-all resize-none font-body" placeholder="Tell me about your timeline, scope, and technical vision..." required="" rows="4"></textarea>
+</div>
+<!-- Glowing CTA Button -->
+<button class="w-full mt-2 py-3.5 px-6 rounded-lg bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 text-slate-950 font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:shadow-[0_0_30px_rgba(16,185,129,0.65)] hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer font-headline uppercase" id="submitBtn" type="submit">
+<span>Transmit Message</span>
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+</form>
+<!-- Quick Connect Micro Pills Row -->
+<div class="mt-8 pt-5 bg-transparent flex flex-col gap-3">
+<span class="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">// QUICK_CONNECT_NODES</span>
+<div class="flex flex-wrap gap-2">
+<a class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-mono text-zinc-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" href="https://contra.com/long_minh_4k8upqa7" rel="noopener noreferrer" target="_blank">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+<span>Contra</span>
+</a>
+<a class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-mono text-zinc-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" href="https://wa.me/84917016522" rel="noopener noreferrer" target="_blank">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>WhatsApp</span>
+</a>
+<a class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-mono text-zinc-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" href="mailto:longminh8553@gmail.com">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+<span>Direct Email</span>
+</a>
+<a class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-mono text-zinc-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" href="https://github.com/ryanstudio-longminh" rel="noopener noreferrer" target="_blank">
+<span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+<span>GitHub</span>
+</a>
+<a class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-mono text-zinc-300 hover:text-emerald-400 transition-all flex items-center gap-1.5" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+<span>LinkedIn</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section Detail & Verification Strip -->
+<div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 py-5 px-6 rounded-xl bg-slate-950/80 backdrop-blur-md mb-4 text-xs font-mono text-zinc-400">
+<div class="flex items-center gap-3">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="text-zinc-300">PROTOCOL: TLS 1.3 // ALL TRANSMISSIONS LOGGED AND DIRECTED TO TELEGRAM &amp; EMAIL</span>
+</div>
+<div class="flex items-center gap-4 text-zinc-400">
+<span class="hover:text-emerald-400 transition-colors cursor-pointer">NODE: ASIA-PACIFIC-01</span>
+<span>•</span>
+<span class="text-emerald-400/90 font-medium">DISPATCH STATUS: ACTIVE</span>
+</div>
+</div>
+<!-- Extended Footer Connectivity Row -->
+<div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-2 text-xs font-mono text-zinc-500">
+<div>
+      © 2024-2025 Ryan.Studio • Crafted with Precision
+    </div>
+<!-- 6 Social Icon Links -->
+<div class="flex items-center gap-4 text-zinc-400">
+<a class="hover:text-cyan-400 transition-colors" href="#" href="https://www.facebook.com/profile.php?id=61594684896797" target="_blank" rel="noopener noreferrer" title="Facebook">
+<span class="sr-only">Facebook</span>
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+</a>
+<a class="hover:text-teal-400 transition-colors" href="#" href="https://www.instagram.com/longminh8553/" target="_blank" rel="noopener noreferrer" title="Instagram">
+<span class="sr-only">Instagram</span>
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="hover:text-emerald-400 transition-colors" href="#" title="LinkedIn">
+<span class="sr-only">LinkedIn</span>
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="hover:text-emerald-400 transition-colors" href="https://wa.me/84917016522" rel="noopener noreferrer" target="_blank" title="WhatsApp">
+<span class="sr-only">WhatsApp</span>
+<span class="material-symbols-outlined text-base">chat</span>
+</a>
+<a class="hover:text-cyan-400 transition-colors" href="https://contra.com/long_minh_4k8upqa7" rel="noopener noreferrer" target="_blank" title="Contra">
+<span class="sr-only">Contra</span>
+<span class="material-symbols-outlined text-base">work</span>
+</a>
+<a class="hover:text-emerald-300 transition-colors" href="mailto:longminh8553@gmail.com" title="Email">
+<span class="sr-only">Email</span>
+<span class="material-symbols-outlined text-base">alternate_email</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+  <!-- Bottom Details Bar & Live Tech Badges -->
+  <footer class="w-full max-w-7xl mx-auto px-6 py-6 border-t border-zinc-800/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 relative z-20">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500/80"></span>
+        <span class="text-zinc-400">WebGL & Three.js Optimized</span>
+      </span>
+      <span class="hidden sm:inline text-zinc-700">|</span>
+      <span class="text-zinc-400">AI Automation Pipelines</span>
+    </div>
+
+    <div class="flex items-center gap-4 text-zinc-500">
+      <span>© 2025 Ryan.Studio</span>
+      <span>•</span>
+      <span class="text-emerald-400/70">Crafted with Precision</span>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       THREE.JS WEBGL ENGINE + INTERACTIVE UX SCRIPT
-       ========================================================================= -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    (function () {
-      // 1. Mobile Navigation Drawer
-      const menuBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener("click", function () {
-          mobileMenu.classList.toggle("hidden");
-        });
-        document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
-          link.addEventListener("click", function () {
-            mobileMenu.classList.add("hidden");
-          });
-        });
-      }
-
-      // 2. Top Scroll Progress Indicator
-      const progressBar = document.getElementById("scroll-progress");
-      window.addEventListener("scroll", function () {
-        if (!progressBar) return;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-        progressBar.style.width = Math.min(100, Math.max(0, pct)) + "%";
-      }, { passive: true });
-
-      // 3. Mouse-Tracking Spotlight & Subtle 3D Tilt on Bento Cards
-      const supportsHover = window.matchMedia("(hover: hover)").matches;
-      document.querySelectorAll(".spotlight-card").forEach(function (card) {
-        card.addEventListener("mousemove", function (e) {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty("--mx", x + "px");
-          card.style.setProperty("--my", y + "px");
-          if (supportsHover && card.classList.contains("tilt-card")) {
-            const rx = ((y / rect.height) - 0.5) * -6;
-            const ry = ((x / rect.width) - 0.5) * 6;
-            card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
-          }
-        });
-        card.addEventListener("mouseleave", function () {
-          if (card.classList.contains("tilt-card")) {
-            card.style.transform = "";
-          }
-        });
-      });
-
-      // 4. IntersectionObserver Staggered Reveal
-      const revealEls = document.querySelectorAll(".reveal-up");
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach(function (el, i) {
-          el.style.transitionDelay = ((i % 3) * 70) + "ms";
-          io.observe(el);
-        });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-      }
-
-      // 5. Category Filter Logic
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const projectCards = document.querySelectorAll(".project-card");
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const cat = btn.getAttribute("data-filter");
-          filterButtons.forEach(function (b) {
-            b.classList.remove("active", "bg-primary-container", "text-on-primary-container", "font-semibold");
-            b.classList.add("text-on-surface-variant");
-          });
-          btn.classList.add("active", "bg-primary-container", "text-on-primary-container", "font-semibold");
-          btn.classList.remove("text-on-surface-variant");
-
-          projectCards.forEach(function (card) {
-            if (cat === "all" || card.getAttribute("data-category") === cat) {
-              card.style.display = "flex";
-              requestAnimationFrame(function () {
-                card.style.opacity = "1";
-              });
-            } else {
-              card.style.display = "none";
-            }
-          });
-        });
-      });
-
-      // 6. Copy Email Handler with Clipboard Fallback
-      window.copyEmailAddress = function () {
-        const email = "longminh8553@gmail.com";
-        const textSpan = document.getElementById("copy-text");
-        const iconSpan = document.getElementById("copy-icon");
-        function showCopied() {
-          if (textSpan) textSpan.textContent = "Copied Email!";
-          if (iconSpan) {
-            iconSpan.textContent = "done";
-            iconSpan.classList.add("text-secondary");
-          }
-          setTimeout(function () {
-            if (textSpan) textSpan.textContent = "Copy Email";
-            if (iconSpan) {
-              iconSpan.textContent = "content_copy";
-              iconSpan.classList.remove("text-secondary");
-            }
-          }, 2600);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(showCopied).catch(function () {
-            showCopied();
-          });
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = email;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showCopied();
-        }
-      };
-
-      // 7. Live Ho Chi Minh City Clock (GMT+7)
-      function updateHcmcClock() {
-        const clockEl = document.getElementById("live-hcmc-time");
-        if (!clockEl) return;
-        const now = new Date();
-        clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Ho_Chi_Minh",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        }).format(now) + " ICT";
-      }
-      setInterval(updateHcmcClock, 1000);
-      updateHcmcClock();
-
-      // 8. Real-Time Three.js WebGL Interactive Hero Engine
-      const container = document.getElementById("threejs-hero-canvas");
-      const readoutEl = document.getElementById("geometry-readout");
-      const fpsEl = document.getElementById("live-fps-hud");
-      if (!container || typeof THREE === "undefined") return;
-
-      const width = container.clientWidth || 480;
-      const height = container.clientHeight || 420;
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 1000);
-      camera.position.set(0, 0, 7.2);
-
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-      } catch (err) {
-        return;
-      }
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.appendChild(renderer.domElement);
-
-      // Lighting
-      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-      const pLight1 = new THREE.PointLight(0x34d399, 3.5, 45);
-      pLight1.position.set(5, 5, 5);
-      scene.add(pLight1);
-      const pLight2 = new THREE.PointLight(0xe2c792, 2.6, 45);
-      pLight2.position.set(-5, -4, 4);
-      scene.add(pLight2);
-      const pLight3 = new THREE.PointLight(0x22d3ee, 2.2, 45);
-      pLight3.position.set(0, 6, -3);
-      scene.add(pLight3);
-
-      const mainGroup = new THREE.Group();
-      scene.add(mainGroup);
-
-      // Mode 1: Trefoil Knot + Wireframe + Orbiting Node
-      const knotGroup = new THREE.Group();
-      const knotGeo = new THREE.TorusKnotGeometry(1.5, 0.4, 150, 28, 2, 3);
-      const knotMesh = new THREE.Mesh(knotGeo, new THREE.MeshPhongMaterial({
-        color: 0x0f172a,
-        emissive: 0x064e3b,
-        specular: 0x5af0b3,
-        shininess: 95,
-        flatShading: true
-      }));
-      const knotWire = new THREE.Mesh(knotGeo, new THREE.MeshBasicMaterial({
-        color: 0x34d399,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.34
-      }));
-      const orbitRing1 = new THREE.Mesh(
-        new THREE.TorusGeometry(2.55, 0.015, 12, 100),
-        new THREE.MeshBasicMaterial({ color: 0xe2c792, transparent: true, opacity: 0.45 })
-      );
-      orbitRing1.rotation.x = Math.PI / 2.6;
-      knotGroup.add(knotMesh, knotWire, orbitRing1);
-      mainGroup.add(knotGroup);
-
-      // Mode 2: Spatial Geodesic Lattice
-      const latticeGroup = new THREE.Group();
-      latticeGroup.visible = false;
-      const icoWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(2.1, 2),
-        new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.58 })
-      );
-      const innerCore = new THREE.Mesh(
-        new THREE.OctahedronGeometry(1.12, 1),
-        new THREE.MeshPhongMaterial({
-          color: 0x111827,
-          emissive: 0x083344,
-          specular: 0x22d3ee,
-          shininess: 110,
-          flatShading: true
-        })
-      );
-      const latticeRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.55, 0.018, 12, 100),
-        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.5 })
-      );
-      latticeRing.rotation.y = Math.PI / 3;
-      latticeGroup.add(icoWire, innerCore, latticeRing);
-      mainGroup.add(latticeGroup);
-
-      // Mode 3: Quantum Particle Sphere + Dual Rings
-      const particleGroup = new THREE.Group();
-      particleGroup.visible = false;
-      const count = 1600;
-      const pGeo = new THREE.BufferGeometry();
-      const positions = new Float32Array(count * 3);
-      const basePos = new Float32Array(count * 3);
-      const colors = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(Math.random() * 2 - 1);
-        const r = 1.9 + (Math.random() - 0.5) * 0.9;
-        const x = r * Math.sin(phi) * Math.cos(theta);
-        const y = r * Math.sin(phi) * Math.sin(theta);
-        const z = r * Math.cos(phi);
-        positions[i * 3] = basePos[i * 3] = x;
-        positions[i * 3 + 1] = basePos[i * 3 + 1] = y;
-        positions[i * 3 + 2] = basePos[i * 3 + 2] = z;
-        const pick = Math.random();
-        if (pick > 0.65) {
-          colors[i * 3] = 0.89; colors[i * 3 + 1] = 0.78; colors[i * 3 + 2] = 0.57; // gold
-        } else if (pick > 0.3) {
-          colors[i * 3] = 0.20; colors[i * 3 + 1] = 0.83; colors[i * 3 + 2] = 0.60; // emerald
-        } else {
-          colors[i * 3] = 0.13; colors[i * 3 + 1] = 0.83; colors[i * 3 + 2] = 0.93; // cyan
-        }
-      }
-      pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      pGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-      const pSystem = new THREE.Points(pGeo, new THREE.PointsMaterial({
-        size: 0.052,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.9
-      }));
-      const qRingA = new THREE.Mesh(
-        new THREE.TorusGeometry(2.45, 0.018, 12, 110),
-        new THREE.MeshBasicMaterial({ color: 0xe2c792, transparent: true, opacity: 0.72 })
-      );
-      qRingA.rotation.x = Math.PI / 3;
-      const qRingB = new THREE.Mesh(
-        new THREE.TorusGeometry(2.2, 0.014, 12, 110),
-        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55 })
-      );
-      qRingB.rotation.y = Math.PI / 2.5;
-      particleGroup.add(pSystem, qRingA, qRingB);
-      mainGroup.add(particleGroup);
-
-      // Ambient Starfield inside Viewport
-      const starCount = 160;
-      const starGeo = new THREE.BufferGeometry();
-      const starPos = new Float32Array(starCount * 3);
-      for (let i = 0; i < starCount; i++) {
-        starPos[i * 3] = (Math.random() - 0.5) * 14;
-        starPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
-        starPos[i * 3 + 2] = -2 - Math.random() * 6;
-      }
-      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-      scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x5af0b3, size: 0.035, transparent: true, opacity: 0.35 })));
-
-      const modeNames = {
-        1: "MESH: TORUS_KNOT_P2Q3 // REAL-TIME",
-        2: "MESH: GEODESIC_LATTICE // BIM_CORE",
-        3: "MESH: QUANTUM_PARTICLES_1600 // WAVE"
-      };
-
-      window.switchThreeMode = function (modeIndex) {
-        knotGroup.visible = (modeIndex === 1);
-        latticeGroup.visible = (modeIndex === 2);
-        particleGroup.visible = (modeIndex === 3);
-        if (readoutEl) readoutEl.textContent = modeNames[modeIndex] || modeNames[1];
-
-        document.querySelectorAll(".three-mode-btn").forEach(function (btn, idx) {
-          if (idx + 1 === modeIndex) {
-            btn.classList.add("bg-primary-container/15", "border-primary-container/50", "text-primary", "font-semibold");
-            btn.classList.remove("bg-surface-container-low", "border-white/[0.06]", "text-on-surface-variant", "font-medium");
-          } else {
-            btn.classList.remove("bg-primary-container/15", "border-primary-container/50", "text-primary", "font-semibold");
-            btn.classList.add("bg-surface-container-low", "border-white/[0.06]", "text-on-surface-variant", "font-medium");
-          }
-        });
-      };
-
-      // Interactive Drag-to-Orbit + Mouse Parallax
-      let isDragging = false;
-      let prevX = 0, prevY = 0;
-      let dragRotY = 0, dragRotX = 0;
-      let mouseX = 0, mouseY = 0;
-      let targetX = 0, targetY = 0;
-
-      const wrap = document.getElementById("hero-webgl-wrap") || container;
-      wrap.addEventListener("pointerdown", function (e) {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-      window.addEventListener("pointerup", function () { isDragging = false; });
-      window.addEventListener("pointermove", function (e) {
-        const rect = wrap.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / (rect.width || 480) - 0.5) * 2;
-        mouseY = ((e.clientY - rect.top) / (rect.height || 420) - 0.5) * 2;
-        if (isDragging) {
-          dragRotY += (e.clientX - prevX) * 0.009;
-          dragRotX += (e.clientY - prevY) * 0.009;
-          prevX = e.clientX;
-          prevY = e.clientY;
-        }
-      }, { passive: true });
-
-      window.addEventListener("resize", function () {
-        const w = container.clientWidth || 480;
-        const h = container.clientHeight || 420;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      });
-
-      const clock = new THREE.Clock();
-      let frameCount = 0;
-      let lastFpsCheck = performance.now();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
-
-        targetX += (mouseX - targetX) * 0.06;
-        targetY += (mouseY - targetY) * 0.06;
-
-        mainGroup.rotation.y = t * 0.28 + dragRotY + targetX * 0.45;
-        mainGroup.rotation.x = Math.sin(t * 0.4) * 0.15 + dragRotX + targetY * 0.35;
-
-        if (knotGroup.visible) {
-          knotMesh.rotation.z = t * 0.14;
-          knotWire.rotation.z = t * 0.14;
-          orbitRing1.rotation.z = -t * 0.3;
-        }
-        if (latticeGroup.visible) {
-          icoWire.rotation.y = -t * 0.25;
-          innerCore.rotation.x = t * 0.45;
-          latticeRing.rotation.z = t * 0.35;
-        }
-        if (particleGroup.visible) {
-          const posArr = pGeo.attributes.position.array;
-          for (let i = 0; i < count; i++) {
-            const idx = i * 3;
-            const wave = 1 + 0.08 * Math.sin(t * 2.2 + basePos[idx] * 1.5 + basePos[idx + 1] * 1.5);
-            posArr[idx] = basePos[idx] * wave;
-            posArr[idx + 1] = basePos[idx + 1] * wave;
-            posArr[idx + 2] = basePos[idx + 2] * wave;
-          }
-          pGeo.attributes.position.needsUpdate = true;
-          pSystem.rotation.y = t * 0.18;
-          qRingA.rotation.z = -t * 0.32;
-          qRingB.rotation.x = t * 0.26;
-        }
-
-        renderer.render(scene, camera);
-
-        frameCount++;
-        const now = performance.now();
-        if (now - lastFpsCheck >= 1000) {
-          if (fpsEl) {
-            fpsEl.textContent = frameCount >= 45
-              ? (frameCount + " FPS // WEBGL 2.0")
-              : "60HZ ENGINE // WEBGL 2.0";
-          }
-          frameCount = 0;
-          lastFpsCheck = now;
-        }
-      }
-      animate();
-    })();
-  </script>
 </body>
 </html>
