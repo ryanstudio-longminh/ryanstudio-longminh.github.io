@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrawPilot AI v1.0 — Universal AI Animation Studio | From Script to Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: #101622;
+      --panel-2: #161f30;
+      --border: #25324a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    body.render-only header,
+    body.render-only .col,
+    body.render-only .stage-header,
+    body.render-only .playback-bar {
+      display: none !important;
+    }
+    body.render-only .workspace {
+      display: block !important;
+    }
+    body.render-only .stage-col {
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100vw;
+      height: 100vh;
+    }
+    body.render-only .stage-wrap {
+      width: 100vw;
+      height: 100vh;
+    }
+    body.render-only canvas#stage {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    header {
+      padding: 10px 18px;
+      background: #06080e;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #061014; font-size: 16px;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; }
+    .brand-title span { color: var(--emerald); }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.1); color: #67e8f9;
+    }
+    .badge.green {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
+    }
+
+    .workflow-bar {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted);
+    }
+    .wf-step {
+      padding: 4px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .wf-step.active {
+      color: #6ee7b7; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1);
+    }
+
+    .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button, .file-btn {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 7px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:hover, .file-btn:hover { border-color: var(--cyan); background: #1c283e; }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e; border: none; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #160c02; border: none; font-weight: 700;
+    }
+    .btn-amber:hover { filter: brightness(1.08); }
+    .btn-eleven {
+      background: rgba(139, 92, 246, 0.14);
+      border-color: rgba(139, 92, 246, 0.45); color: #ddd6fe;
+    }
+    .btn-eleven:hover { border-color: #a78bfa; background: rgba(139, 92, 246, 0.25); }
+
+    .workspace {
+      flex: 1; display: grid;
+      grid-template-columns: 330px 1fr 310px; min-height: 0;
+    }
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 1fr; }
+      .workflow-bar { display: none; }
+    }
+
+    .col {
+      background: var(--panel); border-right: 1px solid var(--border);
+      padding: 14px; display: flex; flex-direction: column; gap: 11px;
+      overflow-y: auto; max-height: calc(100vh - 60px);
+    }
+    .col:last-child { border-right: none; border-left: 1px solid var(--border); }
+    @media (max-width: 1180px) {
+      .col { max-height: none; border: none; border-bottom: 1px solid var(--border); }
+    }
+
+    h3 {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .preset-chip { padding: 6px; font-size: 0.7rem; justify-content: center; text-align: center; background: #0b101a; }
+    .preset-chip.active { border-color: var(--emerald); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+
+    textarea, input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%; background: #0a0f18; border: 1px solid var(--border); border-radius: 7px;
+      color: var(--text); padding: 8px 10px; font-family: inherit; font-size: 0.8rem; outline: none;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--cyan); }
+    textarea#scriptInput { min-height: 170px; line-height: 1.5; resize: vertical; font-size: 0.78rem; }
+
+    .prop-group { display: flex; flex-direction: column; gap: 4px; }
+    .prop-group label { font-size: 0.7rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    input[type="color"] { width: 100%; height: 32px; padding: 2px; border-radius: 6px; border: 1px solid var(--border); background: #0a0f18; cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
+
+    .stage-col {
+      background: #05070c; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 18px; gap: 10px; min-width: 0;
+    }
+    .stage-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .stage-wrap { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 280px; }
+    canvas#stage {
+      width: 100%; max-width: 980px; aspect-ratio: 16 / 9; background: #faf8f2;
+      border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.08);
+      display: block;
+    }
+
+    .playback-bar { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .pb-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pb-left, .pb-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .time-readout { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: #0a0f18; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); }
+
+    .timeline-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; }
+    .scene-card {
+      min-width: 158px; max-width: 175px; background: #0c121e; border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; cursor: pointer; flex-shrink: 0; transition: all 0.15s;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .scene-card:hover { border-color: #64748b; }
+    .scene-card.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); box-shadow: 0 0 14px rgba(16, 185, 129, 0.18); }
+    .sc-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--emerald); font-weight: 700; }
+    .sc-title { font-size: 0.75rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-meta { font-size: 0.66rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .editor-box { background: #0b101a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .pill-mini { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; padding: 2px 6px; border-radius: 4px; background: rgba(34,211,238,0.12); color: #67e8f9; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--text); padding: 4px 0; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 6, 11, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.7); max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { font-size: 1.05rem; font-weight: 800; }
+    .notice { font-size: 0.74rem; line-height: 1.45; color: #cbd5e1; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); padding: 10px 12px; border-radius: 8px; }
+    .progress-bar-outer { width: 100%; height: 10px; background: #0a0f18; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-bar-inner { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #22d3ee); transition: width 0.15s; }
+    .status-log { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--emerald); min-height: 18px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div>
+        <div class="brand-title">DrawPilot <span>AI</span> <span style="font-weight:500;color:#64748b;font-size:0.78rem;">v1.0</span></div>
+      </div>
+      <span class="badge green">Frank UK Visual Engine</span>
+      <span class="badge">1080p Studio · ElevenLabs Ready</span>
+    </div>
+
+    <div class="workflow-bar">
+      <span class="wf-step active">1. Paste Script</span> →
+      <span class="wf-step active">2. Select Voice</span> →
+      <span class="wf-step active">3. Generate Video</span> →
+      <span class="wf-step">4. Edit & Sync</span> →
+      <span class="wf-step">5. Export 1080p</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-eleven" onclick="openModal('elevenModal')">🎙️ ElevenLabs AI Voice</button>
+      <button onclick="saveProject()">💾 Save .JSON</button>
+      <label class="file-btn">📂 Load <input type="file" accept=".json" hidden onchange="loadProject(event)" /></label>
+      <label class="file-btn">🎧 Import Audio <input type="file" accept="audio/*" hidden onchange="importAudio(event)" /></label>
+      <button class="btn-amber" onclick="openExportModal()">🎬 Export 1080p Video</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="col">
+      <h3>
+        <span>1. Script Input (Any Topic)</span>
+        <span class="pill-mini" id="domainTag">UK Finance</span>
+      </h3>
+
+      <div class="preset-row">
+        <button class="preset-chip active" id="pre-finance" onclick="loadScriptPreset('finance', this)">💷 UK Pensions</button>
+        <button class="preset-chip" id="pre-m25" onclick="loadScriptPreset('m25', this)">🛣️ M25 Cameras</button>
+        <button class="preset-chip" id="pre-heart" onclick="loadScriptPreset('heart', this)">🫀 Human Heart</button>
+      </div>
+
+      <textarea id="scriptInput" placeholder="Paste any full explainer script here (finance, UK rules, science, history...). DrawPilot AI preserves every word and builds synchronised scenes automatically."></textarea>
+
+      <button class="btn-primary" style="width:100%;justify-content:center;padding:10px;" onclick="generateFromScript()">
+        ⚡ Analyze Script & Generate Storyboard
+      </button>
+
+      <div class="editor-box">
+        <h3><span>2. Style & Narration Config</span></h3>
+        <div class="prop-group">
+          <label>Visual Aesthetic Preset</label>
+          <select id="visualStyle" onchange="renderAtGlobalTime(globalTime)">
+            <option value="frank">Frank UK Hand-Drawn (Warm Parchment)</option>
+            <option value="white">Crisp Studio Whiteboard</option>
+            <option value="blueprint">UK Editorial Slate</option>
+          </select>
+        </div>
+
+        <div class="row2">
+          <div class="prop-group">
+            <label>Primary Ink</label>
+            <input type="color" id="inkColor" value="#1a1b26" onchange="renderAtGlobalTime(globalTime)" />
+          </div>
+          <div class="prop-group">
+            <label>Warning / Highlight</label>
+            <input type="color" id="accentRed" value="#dc2626" onchange="renderAtGlobalTime(globalTime)" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="prop-group">
+            <label>Money / Growth</label>
+            <input type="color" id="accentGreen" value="#15803d" onchange="renderAtGlobalTime(globalTime)" />
+          </div>
+          <div class="prop-group">
+            <label>Gov / Official</label>
+            <input type="color" id="accentBlue" value="#1d4ed8" onchange="renderAtGlobalTime(globalTime)" />
+          </div>
+        </div>
+
+        <div class="prop-group">
+          <label>Channel Watermark / Handle</label>
+          <input type="text" id="brandTag" value="Broke Britannia" oninput="renderAtGlobalTime(globalTime)" />
+        </div>
+
+        <div class="toggle-row">
+          <span>✍️ Animated Drawing Hand</span>
+          <input type="checkbox" id="toggleHand" checked onchange="renderAtGlobalTime(globalTime)" />
+        </div>
+        <div class="toggle-row">
+          <span>💬 Synchronised Subtitles</span>
+          <input type="checkbox" id="toggleSubs" checked onchange="renderAtGlobalTime(globalTime)" />
+        </div>
+        <div class="toggle-row">
+          <span>🎨 Organic Colour Marker Fills</span>
+          <input type="checkbox" id="toggleFills" checked onchange="renderAtGlobalTime(globalTime)" />
+        </div>
+      </div>
+
+      <div class="notice" id="engineLog">
+        <strong>Engine Ready:</strong> Semantic parser preserves 100% of your script and selects progressive multi-stroke illustrations automatically.
+      </div>
+    </div>
+
+    <div class="stage-col">
+      <div class="stage-header">
+        <div>
+          <strong style="color:#f8fafc;">16:9 Canvas Preview (1920 × 1080 render pipeline)</strong>
+          <span style="margin-left:8px;color:#6ee7b7;" id="sceneStatusBadge">Scene 1 / 9</span>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;" id="voiceStatusPill">
+          Voice: Built-in Sync Ready · Silent Export Optional
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="stage" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="playback-bar">
+        <div class="pb-controls">
+          <div class="pb-left">
+            <button class="btn-primary" id="playBtn" onclick="togglePlay()">▶ Play All</button>
+            <button onclick="playCurrentSceneOnly()">▶ Scene</button>
+            <button onclick="restartPlayback()">⏮ Restart</button>
+            <button onclick="prevScene()">◀ Prev</button>
+            <button onclick="nextScene()">Next ▶</button>
+            <button id="muteBtn" onclick="toggleMute()">🔊 Audio On</button>
+          </div>
+          <div class="pb-right">
+            <span class="time-readout" id="timeReadout">00:00.0 / 00:00.0</span>
+            <select id="speedMult" style="width:auto;padding:5px 8px;font-size:0.74rem;" onchange="setSpeedMult(this.value)">
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="range" id="timelineScrubber" min="0" max="1000" value="0" oninput="scrubTimeline(this.value)" />
+
+        <div class="timeline-strip" id="timelineStrip"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>
+        <span>3. Visual Scene Editor</span>
+        <div style="display:flex;gap:4px;">
+          <button style="padding:3px 7px;font-size:0.68rem;" onclick="undoEdit()" title="Undo">↩</button>
+          <button style="padding:3px 7px;font-size:0.68rem;" onclick="redoEdit()" title="Redo">↪</button>
+        </div>
+      </h3>
+
+      <div class="editor-box">
+        <div class="prop-group">
+          <label>Scene Heading (Hand-Lettered)</label>
+          <input type="text" id="edTitle" oninput="updateActiveScene('title', this.value)" />
+        </div>
+
+        <div class="prop-group">
+          <label>Callout Stat / Highlight Badge</label>
+          <input type="text" id="edBadge" placeholder="e.g. £241.30 → £250.70/wk" oninput="updateActiveScene('badge', this.value)" />
+        </div>
+
+        <div class="prop-group">
+          <label>Scene Narration Script (Verbatim)</label>
+          <textarea id="edScript" rows="4" oninput="updateActiveScene('text', this.value)"></textarea>
+        </div>
+
+        <div class="row2">
+          <div class="prop-group">
+            <label>Primary Illustration</label>
+            <select id="edArt1" onchange="updateActiveScene('art1', this.value)"></select>
+          </div>
+          <div class="prop-group">
+            <label>Secondary Visual / Diagram</label>
+            <select id="edArt2" onchange="updateActiveScene('art2', this.value)"></select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="prop-group">
+            <label>Duration (sec)</label>
+            <input type="number" id="edDuration" min="3" max="45" step="0.5" oninput="updateActiveScene('duration', parseFloat(this.value) || 8)" />
+          </div>
+          <div class="prop-group">
+            <label>Drawing Speed</label>
+            <select id="edDrawSpeed" onchange="updateActiveScene('drawSpeed', parseFloat(this.value))">
+              <option value="0.65">Relaxed (65%)</option>
+              <option value="0.82">Natural Frank UK</option>
+              <option value="0.95">Fast & Snappy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="prop-group">
+            <label>Badge Accent Tone</label>
+            <select id="edTone" onchange="updateActiveScene('tone', this.value)">
+              <option value="green">Green (Savings / +£)</option>
+              <option value="red">Red (Warning / Tax / Scam)</option>
+              <option value="blue">Blue (Gov / HMRC / NHS)</option>
+              <option value="amber">Amber (Coins / Timeline)</option>
+            </select>
+          </div>
+          <div class="prop-group">
+            <label>Layout Composition</label>
+            <select id="edLayout" onchange="updateActiveScene('layout', this.value)">
+              <option value="split">Dual Concept + Arrow</option>
+              <option value="hero_chart">Hero + Stat Callout</option>
+              <option value="outro">Channel End Card</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-box">
+        <h3><span>Scene Actions & Regeneration</span></h3>
+        <div class="row2">
+          <button onclick="moveScene(-1)">⬆ Move Up</button>
+          <button onclick="moveScene(1)">⬇ Move Down</button>
+        </div>
+        <div class="row2">
+          <button onclick="duplicateActiveScene()">📑 Duplicate</button>
+          <button style="color:#fca5a5;" onclick="deleteActiveScene()">🗑 Delete</button>
+        </div>
+        <button class="btn-eleven" style="width:100%;justify-content:center;" onclick="generateSingleSceneElevenLabs()">
+          🎙️ Generate ElevenLabs Narration (Scene)
+        </button>
+        <button style="width:100%;justify-content:center;" onclick="regenerateSceneVisuals()">
+          🔄 AI Re-match Scene Artwork
+        </button>
+      </div>
+
+      <div class="notice" style="background:rgba(34,211,238,0.06);border-color:rgba(34,211,238,0.2);">
+        <strong>Timeline Sync Info:</strong><br/>
+        <span id="syncSummary">Strokes auto-pace to narration audio length or estimated British reading rate (145 WPM).</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="elevenModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎙️ ElevenLabs AI Narration Integration</h2>
+        <button onclick="closeModal('elevenModal')">✕</button>
+      </div>
+      <div class="notice">
+        <strong>Security & Cost Disclosure:</strong> Your ElevenLabs API key is kept strictly in your browser's local memory/storage and sent only directly to <code>api.elevenlabs.io</code>. Generated audio per scene is cached locally so re-editing visuals never wastes narration credits.
+      </div>
+      <div class="prop-group">
+        <label>ElevenLabs API Key (xi-api-key)</label>
+        <div class="row2" style="grid-template-columns:1fr auto;">
+          <input type="password" id="elApiKey" placeholder="sk_..." />
+          <button class="btn-primary" onclick="fetchElevenVoices()">Test & Fetch Voices</button>
+        </div>
+      </div>
+      <div class="prop-group">
+        <label>Select Voice (British Documentary Preferred)</label>
+        <select id="elVoiceSelect">
+          <option value="JBFqnCBsd6RMkjVDRZzb">George — Warm British Storyteller (Recommended)</option>
+          <option value="N2lVS1w4EtoT3dr4eOWO">Callum — Transatlantic / UK Clarity</option>
+          <option value="IKne3meq5aSn9XLyUdCD">Charlie — Natural Conversational</option>
+          <option value="onwK4e9ZLuTAKqWW03F9">Daniel — Authoritative British News</option>
+        </select>
+      </div>
+      <div class="row3">
+        <div class="prop-group">
+          <label>Stability: <span id="lblStab">0.50</span></label>
+          <input type="range" id="elStability" min="0" max="1" step="0.05" value="0.50" oninput="document.getElementById('lblStab').innerText=this.value" />
+        </div>
+        <div class="prop-group">
+          <label>Similarity: <span id="lblSim">0.75</span></label>
+          <input type="range" id="elSimilarity" min="0" max="1" step="0.05" value="0.75" oninput="document.getElementById('lblSim').innerText=this.value" />
+        </div>
+        <div class="prop-group">
+          <label>Speed: <span id="lblSpd">1.00</span></label>
+          <input type="range" id="elSpeed" min="0.7" max="1.2" step="0.05" value="1.0" oninput="document.getElementById('lblSpd').innerText=this.value" />
+        </div>
+      </div>
+      <div class="status-log" id="elStatus">Ready — enter API key to unlock live generation, or use browser/imported narration.</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button onclick="clearElevenKey()">Clear Key</button>
+        <button class="btn-primary" onclick="generateAllElevenLabs()">🎙️ Generate Narration for All Scenes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎬 Export Full 1080p Whiteboard Video</h2>
+        <button onclick="closeModal('exportModal')">✕</button>
+      </div>
+      <div class="notice">
+        Renders the exact DrawPilot AI storyboard deterministically at <strong>1920 × 1080 (16:9 · 30 fps)</strong> — capturing every progressive stroke trace, marker fill, hand cursor, and synchronised audio track with zero watermarks.
+      </div>
+      <div class="row2">
+        <div class="prop-group">
+          <label>Export Audio Mode</label>
+          <select id="exportAudioMode">
+            <option value="narrated">With Synchronised Narration (Audio + Visuals)</option>
+            <option value="silent">Silent Whiteboard Animation (Visuals Only)</option>
+          </select>
+        </div>
+        <div class="prop-group">
+          <label>Output Resolution</label>
+          <select id="exportRes">
+            <option value="1080">1920 × 1080 (Full HD 16:9)</option>
+            <option value="720">1280 × 720 (Fast HD Preview)</option>
+          </select>
+        </div>
+      </div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="exportBar"></div></div>
+      <div class="status-log" id="exportStatus">Click Start Render to encode and download playable video.</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button onclick="cancelExport()">Cancel / Close</button>
+        <button class="btn-amber" id="startExportBtn" onclick="startRealExport()">⚡ Start 1080p Export</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESET_SCRIPTS = {
+      finance: `Millions of British pensioners could see significant changes to their finances in 2027. From higher state pension payments and potential tax relief to stronger protection against bank scams, here are seven changes you need to know about.
+
+Number one: The state pension increase. Under the triple lock guarantee, the state pension increases every April by whichever is highest: inflation, earnings growth or 2.5 per cent. Based on a 3.9 per cent increase and the figures outlined, the full new state pension would rise from £241.30 to £250.70 per week in April 2027. That's an additional £9.40 every week, or nearly £489 over an entire year.
+
+Number two: Pensioner tax relief. As the state pension increases, more pensioners risk exceeding the personal tax-free allowance. Check your pension payslip and HMRC tax code regularly, because an incorrect tax code could mean paying more tax than necessary.
+
+Number three: Benefits you might be missing. In England, everyone aged 60 and over qualifies for free NHS prescriptions and free local bus travel, while over 75s on Pension Credit get a free TV licence. Under the Rent a Room scheme, homeowners can earn up to £7,500 a year tax-free.
+
+Number four: Greater protection against bank scams. Fraudsters impersonate banks and officials with fake urgency. Under payment regulations, banks can delay suspicious payments for up to 72 hours while investigating potential fraud. Never transfer money on a cold call.
+
+Number five: Better interest rates for savers. Banks have faced criticism for raising mortgage rates quickly while passing savings increases slowly. Compare savings accounts, cash ISAs and fixed-rate bonds to earn a competitive return.
+
+Number six: Automatic Pension Credit enrolment. Hundreds of thousands of eligible pensioners miss out on extra help with housing and council tax. Call the Pension Credit claim line on 0800 99 1234 — successful claims can be backdated up to three months.
+
+Number seven: The National Care Service. The cost of elderly care remains one of Britain's biggest challenges, with long-term reform proposals expected by 2028. Families should still plan carefully for future care costs.
+
+The bottom line. Understanding your pension payments, checking your tax code and protecting your savings could save you thousands. Subscribe to Broke Britannia for straightforward explanations of Britain's changing financial landscape.`,
+
+      m25: `The M25 circles Greater London for 117 miles, making it one of the most heavily monitored motorways in Europe.
+
+Overhead variable speed limit gantries dynamically drop limits to 50 or 60 miles per hour during peak congestion to stop phantom traffic jams.
+
+Yellow HADECS 3 digital speed cameras enforce these limits even when gantry signs switch off, flashing vehicles exceeding the threshold.
+
+Exceeding motorway limits carries an automatic £100 penalty notice and 3 penalty points on your UK driving licence.`,
+
+      heart: `The human heart pumps oxygenated blood throughout the entire circulatory system around 100,000 times every single day.
+
+Deoxygenated blood enters the right atrium, travels to the lungs to absorb fresh oxygen, and returns forcefully through the left ventricle and main aorta to nourish every organ.`
+    };
+
+    function circlePts(cx, cy, r, steps = 24, startA = 0, endA = Math.PI * 2) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = startA + (endA - startA) * (i / steps);
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return pts;
+    }
+    function ellipsePts(cx, cy, rx, ry, steps = 26, startA = 0, endA = Math.PI * 2) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = startA + (endA - startA) * (i / steps);
+        pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+      }
+      return pts;
+    }
+    function boxPts(x, y, w, h) {
+      return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+    }
+
+    const ART_LIBRARY = {
+      uk_pensioner: {
+        label: 'British Pensioner & Big Ben',
+        build: (c) => ({
+          fills: [
+            { pts: circlePts(0.50, 0.50, 0.40), color: '#dbeafe', alpha: 0.55 },
+            { pts: boxPts(0.68, 0.24, 0.14, 0.60), color: '#fde68a', alpha: 0.72 },
+            { pts: ellipsePts(0.42, 0.38, 0.13, 0.16), color: '#fed7aa', alpha: 0.94 },
+            { pts: [[0.20,0.86],[0.24,0.62],[0.35,0.54],[0.50,0.54],[0.60,0.62],[0.64,0.86]], color: '#1e3a8a', alpha: 0.84 },
+            { pts: [[0.38,0.55],[0.46,0.55],[0.44,0.82],[0.40,0.82]], color: '#dc2626', alpha: 0.85 },
+            { pts: ellipsePts(0.42, 0.25, 0.13, 0.06, 16, Math.PI, Math.PI * 2), color: '#e2e8f0', alpha: 0.95 },
+            { pts: circlePts(0.22, 0.72, 0.08), color: '#fde047', alpha: 0.95 },
+          ],
+          strokes: [
+            { pts: [[0.68,0.84],[0.68,0.24],[0.75,0.12],[0.82,0.24],[0.82,0.84]], color: c.blue, width: 2.3 },
+            { pts: circlePts(0.75, 0.34, 0.045, 18), color: c.ink, width: 2.1 },
+            { pts: [[0.75,0.34],[0.75,0.31]], color: c.ink, width: 1.9 },
+            { pts: [[0.75,0.34],[0.78,0.34]], color: c.ink, width: 1.9 },
+            { pts: ellipsePts(0.42, 0.38, 0.13, 0.16), color: c.ink, width: 3.3 },
+            { pts: [[0.29,0.34],[0.31,0.22],[0.42,0.19],[0.53,0.22],[0.55,0.34]], color: c.ink, width: 2.9 },
+            { pts: circlePts(0.37, 0.37, 0.036, 18), color: c.ink, width: 2.2 },
+            { pts: circlePts(0.47, 0.37, 0.036, 18), color: c.ink, width: 2.2 },
+            { pts: [[0.406,0.37],[0.434,0.37]], color: c.ink, width: 2.0 },
+            { pts: [[0.365,0.37],[0.375,0.37]], color: c.ink, width: 3.6 },
+            { pts: [[0.465,0.37],[0.475,0.37]], color: c.ink, width: 3.6 },
+            { pts: [[0.36,0.45],[0.42,0.43],[0.48,0.45]], color: '#64748b', width: 2.6 },
+            { pts: [[0.38,0.48],[0.42,0.50],[0.46,0.48]], color: c.ink, width: 2.2 },
+            { pts: [[0.20,0.86],[0.24,0.62],[0.35,0.54],[0.42,0.68],[0.49,0.54],[0.60,0.62],[0.64,0.86]], color: c.ink, width: 3.3 },
+            { pts: [[0.35,0.54],[0.33,0.68],[0.42,0.74]], color: c.ink, width: 2.2 },
+            { pts: [[0.49,0.54],[0.51,0.68],[0.42,0.74]], color: c.ink, width: 2.2 },
+            { pts: circlePts(0.22, 0.72, 0.08, 22), color: '#b45309', width: 2.9 },
+            { pts: [[0.24,0.69],[0.20,0.69],[0.20,0.75],[0.25,0.75]], color: '#b45309', width: 2.3 },
+            { pts: [[0.18,0.72],[0.24,0.72]], color: '#b45309', width: 2.3 },
+          ]
+        })
+      },
+
+      pension_chart: {
+        label: 'State Pension Growth Chart (£)',
+        build: (c) => ({
+          fills: [
+            { pts: boxPts(0.16, 0.48, 0.16, 0.34), color: '#cbd5e1', alpha: 0.78 },
+            { pts: boxPts(0.42, 0.24, 0.18, 0.58), color: '#bbf7d0', alpha: 0.92 },
+            { pts: circlePts(0.76, 0.68, 0.13), color: '#fde047', alpha: 0.92 },
+            { pts: ellipsePts(0.76, 0.22, 0.14, 0.08), color: '#fee2e2', alpha: 0.9 },
+          ],
+          strokes: [
+            { pts: [[0.10,0.16],[0.10,0.82],[0.88,0.82]], color: c.ink, width: 3.5 },
+            { pts: boxPts(0.16, 0.48, 0.16, 0.34), color: c.ink, width: 2.9 },
+            { pts: [[0.16,0.62],[0.32,0.48]], color: '#64748b', width: 1.6 },
+            { pts: [[0.16,0.76],[0.32,0.60]], color: '#64748b', width: 1.6 },
+            { pts: boxPts(0.42, 0.24, 0.18, 0.58), color: c.green, width: 3.3 },
+            { pts: [[0.42,0.38],[0.60,0.24]], color: c.green, width: 1.7 },
+            { pts: [[0.42,0.56],[0.60,0.42]], color: c.green, width: 1.7 },
+            { pts: [[0.22,0.42],[0.38,0.28],[0.54,0.14]], color: c.green, width: 4.2 },
+            { pts: [[0.45,0.14],[0.54,0.14],[0.54,0.23]], color: c.green, width: 4.2 },
+            { pts: ellipsePts(0.76, 0.78, 0.11, 0.04), color: '#b45309', width: 2.6 },
+            { pts: ellipsePts(0.76, 0.71, 0.11, 0.04), color: '#b45309', width: 2.6 },
+            { pts: ellipsePts(0.76, 0.64, 0.11, 0.04), color: '#b45309', width: 2.6 },
+            { pts: [[0.65,0.64],[0.65,0.78]], color: '#b45309', width: 2.6 },
+            { pts: [[0.87,0.64],[0.87,0.78]], color: '#b45309', width: 2.6 },
+            { pts: ellipsePts(0.76, 0.22, 0.15, 0.09), color: c.red, width: 2.9 },
+          ]
+        })
+      },
+
+      triple_lock: {
+        label: 'Triple Lock Padlock & Gears',
+        build: (c) => ({
+          fills: [
+            { pts: boxPts(0.28, 0.42, 0.44, 0.40), color: '#fef08a', alpha: 0.88 },
+            { pts: circlePts(0.50, 0.62, 0.11), color: '#dcfce7', alpha: 0.92 },
+            { pts: circlePts(0.22, 0.30, 0.09), color: '#dbeafe', alpha: 0.88 },
+            { pts: circlePts(0.78, 0.30, 0.09), color: '#fee2e2', alpha: 0.88 },
+          ],
+          strokes: [
+            { pts: ellipsePts(0.50, 0.42, 0.14, 0.18, 22, Math.PI, Math.PI * 2), color: '#475569', width: 4.2 },
+            { pts: ellipsePts(0.50, 0.42, 0.09, 0.13, 18, Math.PI, Math.PI * 2), color: '#475569', width: 2.5 },
+            { pts: boxPts(0.28, 0.42, 0.44, 0.40), color: c.ink, width: 3.4 },
+            { pts: [[0.28,0.54],[0.72,0.54]], color: '#b45309', width: 2.2 },
+            { pts: [[0.28,0.70],[0.72,0.70]], color: '#b45309', width: 2.2 },
+            { pts: circlePts(0.50, 0.62, 0.10, 22), color: c.green, width: 2.9 },
+            { pts: [[0.53,0.57],[0.48,0.57],[0.48,0.67],[0.54,0.67]], color: c.green, width: 2.5 },
+            { pts: [[0.46,0.62],[0.53,0.62]], color: c.green, width: 2.5 },
+            { pts: circlePts(0.22, 0.30, 0.09, 20), color: c.blue, width: 2.6 },
+            { pts: circlePts(0.78, 0.30, 0.09, 20), color: c.red, width: 2.6 },
+            { pts: [[0.28,0.36],[0.36,0.44]], color: c.ink, width: 2.2 },
+            { pts: [[0.72,0.36],[0.64,0.44]], color: c.ink, width: 2.2 },
+          ]
+        })
+      },
+
+      hmrc_tax: {
+        label: 'HMRC Payslip & Tax Code Inspector',
+        build: (c) => ({
+          fills: [
+            { pts: boxPts(0.18, 0.14, 0.46, 0.68), color: '#ffffff', alpha: 0.95 },
+            { pts: boxPts(0.18, 0.14, 0.46, 0.12), color: '#dbeafe', alpha: 0.9 },
+            { pts: circlePts(0.66, 0.62, 0.16), color: '#fee2e2', alpha: 0.68 },
+            { pts: boxPts(0.58, 0.22, 0.26, 0.22), color: '#e2e8f0', alpha: 0.85 },
+          ],
+          strokes: [
+            { pts: boxPts(0.18, 0.14, 0.46, 0.68), color: c.ink, width: 3.2 },
+            { pts: [[0.18,0.26],[0.64,0.26]], color: c.blue, width: 2.4 },
+            { pts: [[0.24,0.35],[0.56,0.35]], color: c.ink, width: 2.4 },
+            { pts: [[0.24,0.44],[0.50,0.44]], color: '#64748b', width: 2.2 },
+            { pts: [[0.24,0.53],[0.54,0.53]], color: c.red, width: 2.6 },
+            { pts: [[0.24,0.62],[0.46,0.62]], color: '#64748b', width: 2.2 },
+            { pts: [[0.24,0.72],[0.42,0.72]], color: c.green, width: 2.8 },
+            { pts: circlePts(0.66, 0.62, 0.15, 24), color: c.red, width: 3.6 },
+            { pts: [[0.77,0.73],[0.88,0.86]], color: c.ink, width: 5.0 },
+            { pts: [[0.58,0.34],[0.84,0.34]], color: c.red, width: 2.4 },
+            { pts: [[0.62,0.40],[0.62,0.26],[0.80,0.26],[0.80,0.40]], color: c.ink, width: 2.2 },
+          ]
+        })
+      },
+
+      nhs_benefits: {
+        label: 'UK Entitlements: NHS, Bus & Home',
+        build: (c) => ({
+          fills: [
+            { pts: boxPts(0.14, 0.18, 0.30, 0.32), color: '#dbeafe', alpha: 0.9 },
+            { pts: boxPts(0.54, 0.18, 0.34, 0.30), color: '#fee2e2', alpha: 0.9 },
+            { pts: [[0.32,0.68],[0.52,0.52],[0.72,0.68],[0.72,0.88],[0.32,0.88]], color: '#dcfce7', alpha: 0.9 },
+          ],
+          strokes: [
+            { pts: boxPts(0.14, 0.18, 0.30, 0.30), color: c.blue, width: 2.8 },
+            { pts: [[0.26,0.24],[0.32,0.24],[0.32,0.30],[0.38,0.30],[0.38,0.36],[0.32,0.36],[0.32,0.42],[0.26,0.42],[0.26,0.36],[0.20,0.36],[0.20,0.30],[0.26,0.30],[0.26,0.24]], color: c.blue, width: 2.6 },
+            { pts: boxPts(0.54, 0.20, 0.32, 0.24), color: c.red, width: 2.8 },
+            { pts: [[0.56,0.30],[0.84,0.30]], color: c.ink, width: 1.8 },
+            { pts: circlePts(0.61, 0.45, 0.035, 14), color: c.ink, width: 2.6 },
+            { pts: circlePts(0.79, 0.45, 0.035, 14), color: c.ink, width: 2.6 },
+            { pts: [[0.30,0.68],[0.50,0.52],[0.70,0.68]], color: c.green, width: 3.4 },
+            { pts: [[0.34,0.65],[0.34,0.86],[0.66,0.86],[0.66,0.65]], color: c.ink, width: 3.0 },
+            { pts: boxPts(0.45, 0.72, 0.10, 0.14), color: c.green, width: 2.2 },
+          ]
+        })
+      },
+
+      scam_shield: {
+        label: 'Bank Scam Protection Shield (72h)',
+        build: (c) => ({
+          fills: [
+            { pts: [[0.24,0.20],[0.50,0.12],[0.76,0.20],[0.74,0.56],[0.50,0.84],[0.26,0.56]], color: '#dbeafe', alpha: 0.9 },
+            { pts: [[0.62,0.52],[0.74,0.30],[0.86,0.52]], color: '#fee2e2', alpha: 0.95 },
+            { pts: circlePts(0.50, 0.48, 0.14), color: '#fef9c3', alpha: 0.9 },
+          ],
+          strokes: [
+            { pts: [[0.24,0.20],[0.50,0.12],[0.76,0.20],[0.74,0.56],[0.50,0.84],[0.26,0.56],[0.24,0.20]], color: c.blue, width: 3.8 },
+            { pts: circlePts(0.50, 0.48, 0.14, 24), color: c.ink, width: 2.8 },
+            { pts: [[0.50,0.48],[0.50,0.38]], color: c.ink, width: 2.8 },
+            { pts: [[0.50,0.48],[0.58,0.52]], color: c.red, width: 2.8 },
+            { pts: [[0.62,0.52],[0.74,0.30],[0.86,0.52],[0.62,0.52]], color: c.red, width: 3.2 },
+            { pts: [[0.74,0.38],[0.74,0.45]], color: c.red, width: 3.0 },
+            { pts: [[0.74,0.48],[0.74,0.495]], color: c.red, width: 3.4 },
+            { pts: [[0.14,0.40],[0.22,0.36],[0.24,0.44],[0.18,0.56],[0.14,0.40]], color: c.red, width: 2.5 },
+            { pts: [[0.10,0.58],[0.28,0.34]], color: c.red, width: 3.0 },
+          ]
+        })
+      },
+
+      savers_bank: {
+        label: 'Bank & High-Interest Savings Dial',
+        build: (c) => ({
+          fills: [
+            { pts: [[0.16,0.34],[0.50,0.14],[0.84,0.34],[0.84,0.78],[0.16,0.78]], color: '#e2e8f0', alpha: 0.78 },
+            { pts: ellipsePts(0.68, 0.60, 0.17, 0.17), color: '#bbf7d0', alpha: 0.92 },
+            { pts: boxPts(0.22, 0.38, 0.10, 0.34), color: '#cbd5e1', alpha: 0.9 },
+          ],
+          strokes: [
+            { pts: [[0.14,0.34],[0.50,0.14],[0.86,0.34],[0.14,0.34]], color: c.ink, width: 3.2 },
+            { pts: [[0.16,0.78],[0.84,0.78]], color: c.ink, width: 3.6 },
+            { pts: boxPts(0.22, 0.38, 0.08, 0.38), color: c.ink, width: 2.4 },
+            { pts: boxPts(0.40, 0.38, 0.08, 0.38), color: c.ink, width: 2.4 },
+            { pts: circlePts(0.68, 0.60, 0.16, 24), color: c.green, width: 3.4 },
+            { pts: circlePts(0.63, 0.55, 0.03, 12), color: c.green, width: 2.4 },
+            { pts: circlePts(0.73, 0.65, 0.03, 12), color: c.green, width: 2.4 },
+            { pts: [[0.73,0.53],[0.63,0.67]], color: c.green, width: 2.8 },
+          ]
+        })
+      },
+
+      care_service: {
+        label: 'National Care Service & Support',
+        build: (c) => ({
+          fills: [
+            { pts: circlePts(0.50, 0.48, 0.34), color: '#e0f2fe', alpha: 0.75 },
+            { pts: circlePts(0.50, 0.42, 0.16), color: '#fecaca', alpha: 0.85 },
+          ],
+          strokes: [
+            { pts: [[0.50,0.62],[0.32,0.44],[0.32,0.30],[0.42,0.24],[0.50,0.34],[0.58,0.24],[0.68,0.30],[0.68,0.44],[0.50,0.62]], color: c.red, width: 3.4 },
+            { pts: [[0.18,0.58],[0.26,0.74],[0.46,0.80],[0.50,0.76]], color: c.blue, width: 3.2 },
+            { pts: [[0.82,0.58],[0.74,0.74],[0.54,0.80],[0.50,0.76]], color: c.blue, width: 3.2 },
+            { pts: [[0.50,0.38],[0.50,0.50]], color: '#ffffff', width: 4.5 },
+            { pts: [[0.44,0.44],[0.56,0.44]], color: '#ffffff', width: 4.5 },
+          ]
+        })
+      },
+
+      m25_motorway: {
+        label: 'M25 Motorway & Speed Camera',
+        build: (c) => ({
+          fills: [
+            { pts: [[0.32,0.16],[0.68,0.16],[0.88,0.86],[0.12,0.86]], color: '#cbd5e1', alpha: 0.65 },
+            { pts: boxPts(0.68, 0.24, 0.16, 0.22), color: '#facc15', alpha: 0.95 },
+            { pts: circlePts(0.24, 0.36, 0.12), color: '#fee2e2', alpha: 0.9 },
+          ],
+          strokes: [
+            { pts: [[0.34,0.18],[0.14,0.84]], color: c.ink, width: 3.5 },
+            { pts: [[0.66,0.18],[0.86,0.84]], color: c.ink, width: 3.5 },
+            { pts: [[0.50,0.22],[0.50,0.34]], color: c.ink, width: 2.5 },
+            { pts: [[0.50,0.44],[0.50,0.58]], color: c.ink, width: 2.8 },
+            { pts: [[0.50,0.68],[0.50,0.82]], color: c.ink, width: 3.2 },
+            { pts: [[0.20,0.22],[0.80,0.22]], color: c.blue, width: 3.5 },
+            { pts: circlePts(0.24, 0.36, 0.11, 22), color: c.red, width: 4.2 },
+            { pts: boxPts(0.68, 0.24, 0.16, 0.22), color: c.ink, width: 2.8 },
+            { pts: circlePts(0.76, 0.33, 0.045, 16), color: c.ink, width: 2.4 },
+            { pts: [[0.76,0.46],[0.76,0.72]], color: '#64748b', width: 3.2 },
+          ]
+        })
+      },
+
+      human_heart: {
+        label: 'Anatomical Heart & Blood Vessels',
+        build: (c) => ({
+          fills: [
+            { pts: ellipsePts(0.48, 0.54, 0.22, 0.28), color: '#fecaca', alpha: 0.9 },
+            { pts: boxPts(0.40, 0.16, 0.12, 0.22), color: '#fca5a5', alpha: 0.85 },
+          ],
+          strokes: [
+            { pts: [[0.48,0.82],[0.30,0.68],[0.26,0.46],[0.36,0.30],[0.56,0.30],[0.70,0.44],[0.68,0.66],[0.48,0.82]], color: c.red, width: 3.6 },
+            { pts: [[0.44,0.30],[0.44,0.14],[0.58,0.14],[0.58,0.30]], color: c.red, width: 3.0 },
+            { pts: [[0.34,0.34],[0.26,0.18]], color: c.blue, width: 3.2 },
+            { pts: [[0.48,0.32],[0.48,0.78]], color: c.ink, width: 2.2 },
+            { pts: [[0.30,0.52],[0.68,0.50]], color: c.ink, width: 2.0 },
+          ]
+        })
+      },
+
+      broke_britannia: {
+        label: 'Broke Britannia Crown & Subscribe Shield',
+        build: (c) => ({
+          fills: [
+            { pts: circlePts(0.50, 0.50, 0.38), color: '#fef3c7', alpha: 0.85 },
+            { pts: [[0.28,0.44],[0.36,0.22],[0.50,0.36],[0.64,0.22],[0.72,0.44],[0.72,0.62],[0.28,0.62]], color: '#fde047', alpha: 0.92 },
+            { pts: boxPts(0.26, 0.68, 0.48, 0.16), color: '#fee2e2', alpha: 0.95 },
+          ],
+          strokes: [
+            { pts: [[0.28,0.60],[0.28,0.42],[0.38,0.26],[0.50,0.40],[0.62,0.26],[0.72,0.42],[0.72,0.60],[0.28,0.60]], color: '#b45309', width: 3.4 },
+            { pts: boxPts(0.26, 0.68, 0.48, 0.16), color: c.red, width: 3.0 },
+            { pts: [[0.34,0.76],[0.40,0.81],[0.50,0.71]], color: c.green, width: 3.2 },
+          ]
+        })
+      }
+    };
+
+    let scenes = [];
+    let activeIdx = 0;
+    let globalTime = 0;
+    let isPlaying = false;
+    let playCurrentOnly = false;
+    let playbackSpeed = 1.0;
+    let isMuted = false;
+    let rafId = null;
+    let lastFrameTs = 0;
+    let currentPlayingAudio = null;
+    let currentAudioSceneIdx = -1;
+
+    const undoStack = [], redoStack = [];
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    function detectDomain(fullText) {
+      const t = fullText.toLowerCase();
+      if (t.includes('m25') || t.includes('motorway') || t.includes('speed camera')) return 'UK Driving & Enforcement';
+      if (t.includes('heart') || t.includes('blood') || t.includes('oxygen')) return 'Science & Anatomy';
+      if (t.includes('pension') || t.includes('hmrc') || t.includes('£') || t.includes('tax')) return 'UK Finance & Pensions';
+      return 'Universal Documentary';
+    }
+
+    function extractBadgeFromText(text) {
+      const moneyPair = text.match(/£[\d,.]+\s*(?:to|→|-)\s*£[\d,.]+(?:\s*(?:per\s*week|a\s*week|\/wk|\/yr|a\s*year))?/i);
+      if (moneyPair) return moneyPair[0].replace(/\s+to\s+/i, ' → ');
+      const singleMoney = text.match(/£[\d,.]+(?:\s*(?:a\s*year|every\s*week|per\s*week))?/i);
+      if (singleMoney) return singleMoney[0];
+      const phone = text.match(/0\d{3}\s*\d{2,3}\s*\d{3,4}/);
+      if (phone) return 'CALL ' + phone[0];
+      const hours = text.match(/\d+\s*hours?/i);
+      if (hours) return hours[0].toUpperCase() + ' HOLD';
+      const pct = text.match(/\d+(?:\.\d+)?\s*(?:per\s*cent|%)/i);
+      if (pct) return pct[0].replace(/per\s*cent/i, '%');
+      const year = text.match(/202[4-9]|203\d/);
+      if (year) return year[0] + ' OUTLOOK';
+      return '';
+    }
+
+    function inferSceneVisuals(text, idx) {
+      const t = text.toLowerCase();
+      if (t.includes('subscribe') || t.includes('broke britannia') || t.includes('bottom line')) {
+        return { art1: 'broke_britannia', art2: 'pension_chart', tone: 'red', layout: 'outro', defaultBadge: '7 KEY CHANGES' };
+      }
+      if (t.includes('triple lock') || t.includes('241.30') || t.includes('250.70') || t.includes('state pension increase')) {
+        return { art1: 'triple_lock', art2: 'pension_chart', tone: 'green', layout: 'split', defaultBadge: '£241.30 → £250.70/wk' };
+      }
+      if (t.includes('hmrc') || t.includes('tax') || t.includes('payslip')) {
+        return { art1: 'hmrc_tax', art2: 'uk_pensioner', tone: 'red', layout: 'split', defaultBadge: 'CHECK TAX CODE' };
+      }
+      if (t.includes('nhs') || t.includes('bus') || t.includes('rent a room') || t.includes('prescription')) {
+        return { art1: 'nhs_benefits', art2: 'pension_chart', tone: 'green', layout: 'split', defaultBadge: '£7,500 TAX-FREE' };
+      }
+      if (t.includes('scam') || t.includes('fraud') || t.includes('72 hours')) {
+        return { art1: 'scam_shield', art2: 'hmrc_tax', tone: 'red', layout: 'split', defaultBadge: '72-HOUR DELAY' };
+      }
+      if (t.includes('saver') || t.includes('interest') || t.includes('isa') || t.includes('bond')) {
+        return { art1: 'savers_bank', art2: 'pension_chart', tone: 'green', layout: 'split', defaultBadge: 'COMPARE ISAs' };
+      }
+      if (t.includes('pension credit') || t.includes('0800') || t.includes('enrolment')) {
+        return { art1: 'uk_pensioner', art2: 'savers_bank', tone: 'blue', layout: 'split', defaultBadge: '0800 99 1234' };
+      }
+      if (t.includes('care') || t.includes('2028') || t.includes('elderly')) {
+        return { art1: 'care_service', art2: 'uk_pensioner', tone: 'blue', layout: 'split', defaultBadge: 'CARE REFORM 2028' };
+      }
+      if (t.includes('m25') || t.includes('motorway') || t.includes('speed camera')) {
+        return { art1: 'm25_motorway', art2: 'scam_shield', tone: 'red', layout: 'split', defaultBadge: '£100 FINE · 3 PTS' };
+      }
+      if (t.includes('heart') || t.includes('blood')) {
+        return { art1: 'human_heart', art2: 'care_service', tone: 'red', layout: 'hero_chart', defaultBadge: '100,000 BEATS/DAY' };
+      }
+      return { art1: 'uk_pensioner', art2: 'pension_chart', tone: 'amber', layout: 'split', defaultBadge: idx === 0 ? '2027 BRIEFING' : '' };
+    }
+
+    function deriveHeading(text) {
+      const m = text.match(/^(Number\s+\w+\s*:\s*[^.!\n]+)/i);
+      if (m) return m[1].trim();
+      const firstSentence = text.split(/[.!?]/)[0].trim();
+      const words = firstSentence.split(/\s+/);
+      if (words.length <= 7) return firstSentence;
+      return words.slice(0, 6).join(' ') + '…';
+    }
+
+    function generateFromScript() {
+      const raw = document.getElementById('scriptInput').value.trim();
+      if (!raw) return;
+
+      pushUndo();
+      const domain = detectDomain(raw);
+      document.getElementById('domainTag').innerText = domain;
+
+      const rawParas = raw.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+      const chunks = [];
+      let buf = '';
+      for (const p of rawParas) {
+        if (!buf) { buf = p; continue; }
+        const wc = buf.split(/\s+/).length;
+        if (wc < 14 && !/^Number\s+\w+/i.test(p)) buf += ' ' + p;
+        else { chunks.push(buf); buf = p; }
+      }
+      if (buf) chunks.push(buf);
+
+      scenes = chunks.map((text, idx) => {
+        const wc = text.split(/\s+/).length;
+        const estDur = Math.max(5.5, Math.min(18, Math.round((wc / 2.35 + 1.1) * 2) / 2));
+        const vis = inferSceneVisuals(text, idx);
+        const extractedBadge = extractBadgeFromText(text) || vis.defaultBadge;
+        return {
+          id: 'sc_' + Date.now() + '_' + idx,
+          title: deriveHeading(text),
+          text,
+          badge: extractedBadge,
+          art1: vis.art1,
+          art2: vis.art2,
+          tone: vis.tone,
+          layout: vis.layout,
+          duration: estDur,
+          drawSpeed: 0.84,
+          audioUrl: null,
+          audioDur: null
+        };
+      });
+
+      activeIdx = 0;
+      globalTime = 0;
+      syncEditorToActive();
+      rebuildTimeline();
+      renderAtGlobalTime(0);
+      document.getElementById('engineLog').innerHTML =
+        `<strong>Storyboard Built:</strong> ${scenes.length} synchronised scenes generated (${getTotalDuration().toFixed(1)}s total) for <em>${domain}</em>.`;
+    }
+
+    function loadScriptPreset(key, btn) {
+      document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('scriptInput').value = PRESET_SCRIPTS[key];
+      if (key === 'm25') document.getElementById('brandTag').value = 'UK Driving Insights';
+      else if (key === 'heart') document.getElementById('brandTag').value = 'Science Visualized';
+      else document.getElementById('brandTag').value = 'Broke Britannia';
+      generateFromScript();
+    }
+
+    function getSceneTimingWindows() {
+      let t = 0;
+      return scenes.map((s, i) => {
+        const dur = s.audioDur ? Math.max(3.5, s.audioDur) : s.duration;
+        const start = t;
+        t += dur;
+        return { idx: i, start, end: t, dur };
+      });
+    }
+
+    function getTotalDuration() {
+      const wins = getSceneTimingWindows();
+      return wins.length ? wins[wins.length - 1].end : 0;
+    }
+
+    function findSceneAtTime(t) {
+      const wins = getSceneTimingWindows();
+      for (const w of wins) {
+        if (t <= w.end || w.idx === wins.length - 1) return w;
+      }
+      return { idx: 0, start: 0, end: 1, dur: 1 };
+    }
+
+    function getStrokeLengths(pts) {
+      let total = 0;
+      const segs = [];
+      for (let i = 1; i < pts.length; i++) {
+        const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        segs.push(d);
+        total += d;
+      }
+      return { segs, total: total || 0.001 };
+    }
+
+    function drawProgressiveArtwork(ctx, artKey, box, progress, palette, showFills) {
+      const def = ART_LIBRARY[artKey] || ART_LIBRARY.uk_pensioner;
+      const art = def.build(palette);
+      const { x, y, w, h } = box;
+
+      if (showFills && progress > 0.65) {
+        const fillAlphaFactor = Math.min(1, (progress - 0.65) / 0.30);
+        for (const f of art.fills) {
+          ctx.save();
+          ctx.beginPath();
+          f.pts.forEach((pt, idx) => {
+            const px = x + pt[0] * w;
+            const py = y + pt[1] * h;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.globalAlpha = (f.alpha || 0.7) * fillAlphaFactor;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      const strokeWindow = 0.85;
+      const sp = Math.min(1, progress / strokeWindow);
+      const lengths = art.strokes.map(s => getStrokeLengths(s.pts));
+      const grandTotal = lengths.reduce((acc, l) => acc + l.total, 0) || 1;
+      let targetLen = sp * grandTotal;
+      let tip = null;
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (let i = 0; i < art.strokes.length; i++) {
+        if (targetLen <= 0) break;
+        const st = art.strokes[i];
+        const lenInfo = lengths[i];
+        const drawDist = Math.min(lenInfo.total, targetLen);
+        targetLen -= drawDist;
+
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = (st.width || 2.6) * (w / 320);
+        ctx.beginPath();
+        const p0 = st.pts[0];
+        ctx.moveTo(x + p0[0] * w, y + p0[1] * h);
+
+        let acc = 0;
+        let lastX = x + p0[0] * w;
+        let lastY = y + p0[1] * h;
+
+        for (let k = 1; k < st.pts.length; k++) {
+          const segLen = lenInfo.segs[k - 1];
+          const pA = st.pts[k - 1];
+          const pB = st.pts[k];
+          if (acc + segLen <= drawDist) {
+            lastX = x + pB[0] * w;
+            lastY = y + pB[1] * h;
+            ctx.lineTo(lastX, lastY);
+            acc += segLen;
+          } else {
+            const rem = Math.max(0, (drawDist - acc) / (segLen || 1));
+            lastX = x + (pA[0] + (pB[0] - pA[0]) * rem) * w;
+            lastY = y + (pA[1] + (pB[1] - pA[1]) * rem) * h;
+            ctx.lineTo(lastX, lastY);
+            tip = { x: lastX, y: lastY, color: st.color };
+            break;
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      return tip;
+    }
+
+    function drawHandDrawnArrow(ctx, x1, y1, x2, y2, progress, color, scale = 1) {
+      if (progress <= 0) return null;
+      const p = Math.min(1, progress);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 4 * scale;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      const cx = (x1 + x2) / 2;
+      const cy = Math.min(y1, y2) - 34 * scale;
+      const steps = 18;
+      let tx = x1, ty = y1;
+      for (let i = 1; i <= Math.floor(steps * p); i++) {
+        const u = i / steps;
+        tx = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * cx + u * u * x2;
+        ty = (1 - u) * (1 - u) * y1 + 2 * (1 - u) * u * cy + u * u * y2;
+        ctx.lineTo(tx, ty);
+      }
+      ctx.stroke();
+
+      if (p > 0.85) {
+        ctx.beginPath();
+        ctx.moveTo(x2 - 14 * scale, y2 - 10 * scale);
+        ctx.lineTo(x2, y2);
+        ctx.lineTo(x2 - 11 * scale, y2 + 11 * scale);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return p < 0.96 ? { x: tx, y: ty, color } : null;
+    }
+
+    function drawMarkerHand(ctx, tipX, tipY, markerColor, W) {
+      if (tipX == null || tipY == null) return;
+      const s = W / 1280;
+      ctx.save();
+      ctx.translate(tipX, tipY);
+      ctx.rotate(-0.48);
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(26 * s, 32 * s, 34 * s, 12 * s, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = markerColor || '#1a1b26';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(9 * s, -10 * s);
+      ctx.lineTo(13 * s, -6 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(10 * s, -17 * s, 72 * s, 14 * s, 3 * s);
+      ctx.fill();
+      ctx.fillStyle = markerColor || '#dc2626';
+      ctx.fillRect(14 * s, -17 * s, 12 * s, 14 * s);
+
+      ctx.fillStyle = '#fde6c8';
+      ctx.strokeStyle = '#9a6b4c';
+      ctx.lineWidth = 2 * s;
+      ctx.beginPath();
+      ctx.ellipse(46 * s, 2 * s, 26 * s, 18 * s, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(34 * s, -9 * s, 15 * s, 7 * s, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(68 * s, -10 * s, 70 * s, 38 * s, 8 * s);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderAtGlobalTime(t) {
+      globalTime = Math.max(0, Math.min(getTotalDuration(), t));
+      const win = findSceneAtTime(globalTime);
+      const scene = scenes[win.idx];
+      if (!scene) return;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const s = W / 1280;
+
+      document.getElementById('timeReadout').innerText = `${globalTime.toFixed(1)}s / ${getTotalDuration().toFixed(1)}s`;
+      document.getElementById('timelineScrubber').value = getTotalDuration() ? Math.round((globalTime / getTotalDuration()) * 1000) : 0;
+      document.getElementById('sceneStatusBadge').innerText = `Scene ${win.idx + 1} / ${scenes.length} · ${scene.title}`;
+
+      if (activeIdx !== win.idx) {
+        activeIdx = win.idx;
+        syncEditorToActive();
+        highlightActiveCard();
+      }
+
+      const style = document.getElementById('visualStyle').value;
+      const bgHex = style === 'frank' ? '#faf8f2' : style === 'white' ? '#ffffff' : '#f1f5f9';
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, W, H);
+
+      const rad = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.15, W * 0.5, H * 0.5, W * 0.72);
+      rad.addColorStop(0, 'rgba(255,255,255,0.2)');
+      rad.addColorStop(1, 'rgba(148,163,184,0.16)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(100,116,139,0.12)';
+      for (let gx = 40 * s; gx < W; gx += 48 * s) {
+        for (let gy = 40 * s; gy < H; gy += 48 * s) {
+          ctx.fillRect(gx, gy, 1.5 * s, 1.5 * s);
+        }
+      }
+
+      const palette = {
+        ink: document.getElementById('inkColor').value,
+        red: document.getElementById('accentRed').value,
+        green: document.getElementById('accentGreen').value,
+        blue: document.getElementById('accentBlue').value
+      };
+
+      const brand = document.getElementById('brandTag').value.trim();
+      const toneColor = scene.tone === 'red' ? palette.red : scene.tone === 'green' ? palette.green : scene.tone === 'blue' ? palette.blue : '#d97706';
+
+      const elapsed = globalTime - win.start;
+      const drawDuration = Math.max(2.0, win.dur * (scene.drawSpeed || 0.84));
+      const p = Math.min(1, elapsed / drawDuration);
+
+      ctx.save();
+      const headAlpha = Math.min(1, p * 6);
+      ctx.globalAlpha = headAlpha;
+      ctx.font = `700 ${Math.round(46 * s)}px "Caveat", "Patrick Hand", cursive, sans-serif`;
+      ctx.fillStyle = palette.ink;
+      ctx.textAlign = 'center';
+      ctx.fillText(scene.title, W / 2, 74 * s);
+
+      const ulWidth = Math.min(W * 0.58, ctx.measureText(scene.title).width + 40 * s) * Math.min(1, p * 4);
+      ctx.strokeStyle = toneColor;
+      ctx.lineWidth = 4.5 * s;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - ulWidth / 2, 86 * s);
+      ctx.quadraticCurveTo(W / 2, 92 * s, W / 2 + ulWidth / 2, 85 * s);
+      ctx.stroke();
+      ctx.restore();
+
+      if (brand) {
+        ctx.save();
+        ctx.font = `600 ${Math.round(16 * s)}px "Inter", sans-serif`;
+        ctx.fillStyle = 'rgba(30,41,59,0.55)';
+        ctx.textAlign = 'right';
+        ctx.fillText(brand, W - 32 * s, 38 * s);
+        ctx.restore();
+      }
+
+      const showFills = document.getElementById('toggleFills').checked;
+      let activeTip = null;
+
+      if (scene.layout === 'outro') {
+        const p1 = Math.min(1, p / 0.72);
+        activeTip = drawProgressiveArtwork(ctx, scene.art1, { x: W * 0.31, y: 120 * s, w: 480 * s, h: 420 * s }, p1, palette, showFills);
+      } else {
+        const p1 = Math.min(1, p / 0.44);
+        const pArrow = Math.max(0, Math.min(1, (p - 0.38) / 0.16));
+        const p2 = Math.max(0, Math.min(1, (p - 0.48) / 0.46));
+
+        const tip1 = drawProgressiveArtwork(ctx, scene.art1, { x: 110 * s, y: 130 * s, w: 420 * s, h: 400 * s }, p1, palette, showFills);
+        const tipArrow = drawHandDrawnArrow(ctx, 545 * s, 325 * s, 695 * s, 325 * s, pArrow, toneColor, s);
+        const tip2 = drawProgressiveArtwork(ctx, scene.art2, { x: 730 * s, y: 130 * s, w: 420 * s, h: 400 * s }, p2, palette, showFills);
+
+        activeTip = tip2 || tipArrow || tip1;
+      }
+
+      if (scene.badge && p > 0.34) {
+        const bp = Math.min(1, (p - 0.34) / 0.25);
+        ctx.save();
+        ctx.globalAlpha = bp;
+        ctx.font = `700 ${Math.round(30 * s)}px "Patrick Hand", "Caveat", cursive, sans-serif`;
+        const bw = ctx.measureText(scene.badge).width + 44 * s;
+        const bx = W / 2 - bw / 2;
+        const by = 524 * s;
+
+        ctx.fillStyle = scene.tone === 'red' ? '#fee2e2' : scene.tone === 'green' ? '#dcfce7' : scene.tone === 'blue' ? '#dbeafe' : '#fef3c7';
+        ctx.strokeStyle = toneColor;
+        ctx.lineWidth = 3 * s;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, 50 * s, 12 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = toneColor;
+        ctx.textAlign = 'center';
+        ctx.fillText(scene.badge, W / 2, by + 34 * s);
+        ctx.restore();
+      }
+
+      if (document.getElementById('toggleSubs').checked) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.beginPath();
+        ctx.roundRect(70 * s, H - 96 * s, W - 140 * s, 74 * s, 10 * s);
+        ctx.fill();
+
+        ctx.font = `600 ${Math.round(21 * s)}px "Inter", sans-serif`;
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'center';
+        const lines = wrapLines(ctx, scene.text, W - 200 * s).slice(0, 2);
+        lines.forEach((ln, li) => {
+          ctx.fillText(ln, W / 2, H - 64 * s + li * 27 * s);
+        });
+        ctx.restore();
+      }
+
+      if (document.getElementById('toggleHand').checked && activeTip && p < 0.98) {
+        drawMarkerHand(ctx, activeTip.x, activeTip.y, activeTip.color, W);
+      }
+    }
+
+    function wrapLines(ctx, text, maxW) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+        else cur = test;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    // Programmatic Engine APIs for 1080p Deterministic Capture
+    window.drawPilotSetCustomScenes = function (sceneArr) {
+      scenes = sceneArr;
+      activeIdx = 0;
+      rebuildTimeline();
+      syncEditorToActive();
+      renderAtGlobalTime(0);
+    };
+
+    window.drawPilotRenderAt = function (sec, width = 1920, height = 1080) {
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      renderAtGlobalTime(sec);
+      return { totalDuration: getTotalDuration(), sceneCount: scenes.length };
+    };
+
+    function stopAllAudio() {
+      if (currentPlayingAudio) { currentPlayingAudio.pause(); currentPlayingAudio = null; }
+      currentAudioSceneIdx = -1;
+    }
+
+    function triggerAudioForScene(idx) {
+      if (isMuted || idx === currentAudioSceneIdx) return;
+      stopAllAudio();
+      currentAudioSceneIdx = idx;
+      const sc = scenes[idx];
+      if (!sc || !sc.audioUrl) return;
+      currentPlayingAudio = new Audio(sc.audioUrl);
+      currentPlayingAudio.playbackRate = playbackSpeed;
+      currentPlayingAudio.play().catch(() => {});
+    }
+
+    function togglePlay() {
+      playCurrentOnly = false;
+      isPlaying = !isPlaying;
+      document.getElementById('playBtn').innerText = isPlaying ? '⏸ Pause' : '▶ Play All';
+      if (isPlaying) {
+        if (globalTime >= getTotalDuration() - 0.05) globalTime = 0;
+        lastFrameTs = performance.now();
+        rafId = requestAnimationFrame(tickPlay);
+      } else {
+        cancelAnimationFrame(rafId); stopAllAudio();
+      }
+    }
+
+    function playCurrentSceneOnly() {
+      const w = getSceneTimingWindows()[activeIdx];
+      if (!w) return;
+      globalTime = w.start;
+      playCurrentOnly = true; isPlaying = true;
+      document.getElementById('playBtn').innerText = '⏸ Pause';
+      lastFrameTs = performance.now();
+      rafId = requestAnimationFrame(tickPlay);
+    }
+
+    function tickPlay(now) {
+      if (!isPlaying) return;
+      const dt = Math.min(0.1, (now - lastFrameTs) / 1000) * playbackSpeed;
+      lastFrameTs = now;
+      globalTime += dt;
+      const win = findSceneAtTime(globalTime);
+      triggerAudioForScene(win.idx);
+      const maxLimit = playCurrentOnly ? (getSceneTimingWindows()[activeIdx]?.end || getTotalDuration()) : getTotalDuration();
+      if (globalTime >= maxLimit) {
+        renderAtGlobalTime(maxLimit); isPlaying = false;
+        document.getElementById('playBtn').innerText = '▶ Play All'; stopAllAudio(); return;
+      }
+      renderAtGlobalTime(globalTime);
+      rafId = requestAnimationFrame(tickPlay);
+    }
+
+    function restartPlayback() { stopAllAudio(); renderAtGlobalTime(0); }
+    function prevScene() { stopAllAudio(); const w = getSceneTimingWindows()[Math.max(0, activeIdx - 1)]; if (w) renderAtGlobalTime(w.start); }
+    function nextScene() { stopAllAudio(); const w = getSceneTimingWindows()[Math.min(scenes.length - 1, activeIdx + 1)]; if (w) renderAtGlobalTime(w.start); }
+    function scrubTimeline(val) { stopAllAudio(); renderAtGlobalTime((parseFloat(val) / 1000) * getTotalDuration()); }
+    function setSpeedMult(val) { playbackSpeed = parseFloat(val) || 1; }
+    function toggleMute() { isMuted = !isMuted; document.getElementById('muteBtn').innerText = isMuted ? '🔇 Muted' : '🔊 Audio On'; if (isMuted) stopAllAudio(); }
+
+    function populateArtDropdowns() {
+      const opts = Object.entries(ART_LIBRARY).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+      document.getElementById('edArt1').innerHTML = opts;
+      document.getElementById('edArt2').innerHTML = opts;
+    }
+
+    function syncEditorToActive() {
+      const s = scenes[activeIdx];
+      if (!s) return;
+      document.getElementById('edTitle').value = s.title;
+      document.getElementById('edBadge').value = s.badge || '';
+      document.getElementById('edScript').value = s.text;
+      document.getElementById('edArt1').value = s.art1;
+      document.getElementById('edArt2').value = s.art2;
+      document.getElementById('edDuration').value = s.audioDur ? s.audioDur.toFixed(1) : s.duration;
+      document.getElementById('edDrawSpeed').value = s.drawSpeed;
+      document.getElementById('edTone').value = s.tone;
+      document.getElementById('edLayout').value = s.layout;
+    }
+
+    function pushUndo() { undoStack.push(JSON.stringify(scenes)); if (undoStack.length > 25) undoStack.shift(); redoStack.length = 0; }
+    function undoEdit() { if (!undoStack.length) return; redoStack.push(JSON.stringify(scenes)); scenes = JSON.parse(undoStack.pop()); rebuildTimeline(); syncEditorToActive(); renderAtGlobalTime(globalTime); }
+    function redoEdit() { if (!redoStack.length) return; undoStack.push(JSON.stringify(scenes)); scenes = JSON.parse(redoStack.pop()); rebuildTimeline(); syncEditorToActive(); renderAtGlobalTime(globalTime); }
+
+    function updateActiveScene(field, val) {
+      if (!scenes[activeIdx]) return;
+      scenes[activeIdx][field] = val;
+      if (field === 'duration') scenes[activeIdx].audioDur = null;
+      rebuildTimeline(); renderAtGlobalTime(globalTime);
+    }
+
+    function moveScene(dir) {
+      const target = activeIdx + dir;
+      if (target < 0 || target >= scenes.length) return;
+      pushUndo();
+      [scenes[activeIdx], scenes[target]] = [scenes[target], scenes[activeIdx]];
+      activeIdx = target; rebuildTimeline();
+      renderAtGlobalTime(getSceneTimingWindows()[activeIdx].start);
+    }
+
+    function duplicateActiveScene() {
+      if (!scenes[activeIdx]) return;
+      pushUndo();
+      const copy = JSON.parse(JSON.stringify(scenes[activeIdx]));
+      copy.id = 'sc_' + Date.now(); copy.title += ' (Copy)';
+      scenes.splice(activeIdx + 1, 0, copy); activeIdx++;
+      rebuildTimeline(); syncEditorToActive();
+    }
+
+    function deleteActiveScene() {
+      if (scenes.length <= 1) return;
+      pushUndo(); scenes.splice(activeIdx, 1);
+      activeIdx = Math.max(0, activeIdx - 1);
+      rebuildTimeline(); syncEditorToActive(); renderAtGlobalTime(0);
+    }
+
+    function regenerateSceneVisuals() {
+      const s = scenes[activeIdx];
+      if (!s) return;
+      pushUndo();
+      const keys = Object.keys(ART_LIBRARY);
+      const nextIdx = (keys.indexOf(s.art1) + 1) % keys.length;
+      s.art1 = keys[nextIdx]; s.art2 = keys[(nextIdx + 2) % keys.length];
+      syncEditorToActive(); rebuildTimeline(); renderAtGlobalTime(globalTime);
+    }
+
+    function rebuildTimeline() {
+      const strip = document.getElementById('timelineStrip');
+      const wins = getSceneTimingWindows();
+      strip.innerHTML = scenes.map((s, i) => `
+        <div class="scene-card ${i === activeIdx ? 'active' : ''}" onclick="selectScene(${i})">
+          <div class="sc-top"><span>SCENE ${String(i + 1).padStart(2, '0')}</span><span>${wins[i].dur.toFixed(1)}s</span></div>
+          <div class="sc-title">${s.title}</div>
+          <div class="sc-meta"><span>${s.audioUrl ? '🎙️ Synced' : '⏱ Est'}</span><span>${s.badge || s.art1}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function highlightActiveCard() { document.querySelectorAll('.scene-card').forEach((el, i) => el.classList.toggle('active', i === activeIdx)); }
+    function selectScene(i) {
+      stopAllAudio(); activeIdx = i;
+      const w = getSceneTimingWindows()[i];
+      syncEditorToActive(); highlightActiveCard();
+      renderAtGlobalTime(w.start + Math.min(w.dur * 0.7, 2.5));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function clearElevenKey() { localStorage.removeItem('drawpilot_el_key'); document.getElementById('elApiKey').value = ''; document.getElementById('elStatus').innerText = 'API key cleared.'; }
+
+    async function fetchElevenVoices() {
+      const key = document.getElementById('elApiKey').value.trim();
+      const status = document.getElementById('elStatus');
+      if (!key) { status.innerText = 'Please enter your ElevenLabs API key.'; return; }
+      localStorage.setItem('drawpilot_el_key', key);
+      status.innerText = 'Connecting to api.elevenlabs.io/v1/voices...';
+      try {
+        const res = await fetch('https://api.elevenlabs.io/v1/voices', { headers: { 'xi-api-key': key } });
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' — verify API key');
+        const data = await res.json();
+        document.getElementById('elVoiceSelect').innerHTML = data.voices.map(v => `<option value="${v.voice_id}">${v.name} (${v.labels?.accent || v.category || 'voice'})</option>`).join('');
+        status.innerText = `Connected! Loaded ${data.voices.length} ElevenLabs voices.`;
+        document.getElementById('voiceStatusPill').innerText = 'Voice: ElevenLabs Connected ✅';
+      } catch (e) { status.innerText = 'Connection failed: ' + e.message; }
+    }
+
+    async function callElevenTtsForScene(idx) {
+      const key = document.getElementById('elApiKey').value.trim() || localStorage.getItem('drawpilot_el_key');
+      if (!key) { openModal('elevenModal'); return false; }
+      const sc = scenes[idx];
+      const voiceId = document.getElementById('elVoiceSelect').value;
+      const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+        method: 'POST',
+        headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: sc.text, model_id: 'eleven_multilingual_v2',
+          voice_settings: {
+            stability: parseFloat(document.getElementById('elStability').value),
+            similarity_boost: parseFloat(document.getElementById('elSimilarity').value),
+            speed: parseFloat(document.getElementById('elSpeed').value)
+          }
+        })
+      });
+      if (!res.ok) throw new Error('ElevenLabs error ' + res.status);
+      const url = URL.createObjectURL(await res.blob());
+      const audioEl = new Audio(url);
+      await new Promise(r => { audioEl.onloadedmetadata = r; });
+      sc.audioUrl = url; sc.audioDur = audioEl.duration;
+      return true;
+    }
+
+    async function generateSingleSceneElevenLabs() {
+      try { if (await callElevenTtsForScene(activeIdx)) { rebuildTimeline(); syncEditorToActive(); document.getElementById('voiceStatusPill').innerText = `Scene ${activeIdx + 1} Narrated (${scenes[activeIdx].audioDur.toFixed(1)}s)`; } }
+      catch (e) { alert(e.message); }
+    }
+
+    async function generateAllElevenLabs() {
+      const st = document.getElementById('elStatus');
+      for (let i = 0; i < scenes.length; i++) {
+        if (scenes[i].audioUrl) continue;
+        st.innerText = `Generating scene ${i + 1}/${scenes.length}...`;
+        try { await callElevenTtsForScene(i); } catch (e) { st.innerText = e.message; return; }
+      }
+      st.innerText = 'All scenes narrated & synchronised!';
+      rebuildTimeline(); syncEditorToActive(); closeModal('elevenModal');
+    }
+
+    function saveProject() {
+      const payload = { version: 'DrawPilot-1.0', brand: document.getElementById('brandTag').value, script: document.getElementById('scriptInput').value, scenes };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = 'drawpilot_project.json'; a.click();
+    }
+
+    function loadProject(ev) {
+      const file = ev.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const data = JSON.parse(r.result);
+        if (data.script) document.getElementById('scriptInput').value = data.script;
+        if (data.brand) document.getElementById('brandTag').value = data.brand;
+        if (Array.isArray(data.scenes)) { scenes = data.scenes; activeIdx = 0; rebuildTimeline(); syncEditorToActive(); renderAtGlobalTime(0); }
+      };
+      r.readAsText(file);
+    }
+
+    function importAudio(ev) {
+      const file = ev.target.files[0]; if (!file || !scenes[activeIdx]) return;
+      const url = URL.createObjectURL(file); const au = new Audio(url);
+      au.onloadedmetadata = () => { scenes[activeIdx].audioUrl = url; scenes[activeIdx].audioDur = au.duration; rebuildTimeline(); syncEditorToActive(); };
+    }
+
+    let exportCancelled = false;
+    function openExportModal() { exportCancelled = false; document.getElementById('exportBar').style.width = '0%'; document.getElementById('exportStatus').innerText = 'Ready to encode complete timeline.'; openModal('exportModal'); }
+    function cancelExport() { exportCancelled = true; closeModal('exportModal'); }
+
+    async function startRealExport() {
+      exportCancelled = false;
+      const btn = document.getElementById('startExportBtn'), status = document.getElementById('exportStatus'), bar = document.getElementById('exportBar');
+      btn.disabled = true;
+      const is1080 = document.getElementById('exportRes').value === '1080';
+      const origW = canvas.width, origH = canvas.height;
+      canvas.width = is1080 ? 1920 : 1280; canvas.height = is1080 ? 1080 : 720;
+      const totalDur = getTotalDuration(), fps = 30;
+      const stream = canvas.captureStream(fps);
+      const mimeType = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm;codecs=vp9';
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      const donePromise = new Promise(resolve => {
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+          a.download = mimeType.includes('mp4') ? 'drawpilot_ai_1080p.mp4' : 'drawpilot_ai_1080p.webm'; a.click(); resolve();
+        };
+      });
+      recorder.start();
+      const totalFrames = Math.ceil(totalDur * fps);
+      for (let f = 0; f <= totalFrames; f++) {
+        if (exportCancelled) break;
+        const t = f / fps; renderAtGlobalTime(t);
+        bar.style.width = Math.round((f / totalFrames) * 100) + '%';
+        status.innerText = `Encoding frame ${f} / ${totalFrames} (${t.toFixed(1)}s)...`;
+        await new Promise(r => setTimeout(r, 1000 / fps));
+      }
+      recorder.stop();
+      if (!exportCancelled) await donePromise;
+      canvas.width = origW; canvas.height = origH; renderAtGlobalTime(globalTime); btn.disabled = false;
+      status.innerText = exportCancelled ? 'Export cancelled.' : 'Complete! Download triggered.';
+    }
+
+    (function init() {
+      if (new URLSearchParams(location.search).get('renderMode') === '1') {
+        document.body.classList.add('render-only');
+      }
+      populateArtDropdowns();
+      const savedKey = localStorage.getItem('drawpilot_el_key');
+      if (savedKey) document.getElementById('elApiKey').value = savedKey;
+      document.getElementById('scriptInput').value = PRESET_SCRIPTS.finance;
+      generateFromScript();
+    })();
+  </script>
+</body>
+</html>
