@@ -152,57 +152,59 @@
     </div>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="w-full max-w-7xl mx-auto px-6 py-6 md:py-8 flex items-center justify-between relative z-30">
-    <!-- Logo Left -->
-    <a href="#hero" class="group flex items-center gap-2">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-transform duration-300 group-hover:scale-105">
-        <div class="w-full h-full bg-[#07080D] rounded-[7px] flex items-center justify-center">
-          <span class="font-epilogue font-black text-xs text-emerald-400">R.</span>
+  <!-- Top Navigation Bar (Fixed Sticky Glass Header) -->
+  <header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#07080D]/80 backdrop-blur-md border-b border-white/5">
+    <div class="w-full max-w-7xl mx-auto px-6 py-4 md:py-5 flex items-center justify-between">
+      <!-- Logo Left -->
+      <a href="#hero" class="group flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 p-[1px] shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-transform duration-300 group-hover:scale-105">
+          <div class="w-full h-full bg-[#07080D] rounded-[7px] flex items-center justify-center">
+            <span class="font-epilogue font-black text-xs text-emerald-400">R.</span>
+          </div>
         </div>
-      </div>
-      <span class="font-epilogue font-extrabold text-xl md:text-2xl text-white tracking-tight group-hover:text-emerald-300 transition-colors">
-        Ryan<span class="text-emerald-400">.</span>Studio
-      </span>
-    </a>
-
-    <!-- Center Nav Links + Right CTA -->
-    <div class="flex items-center space-x-6 md:space-x-10">
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-400 tracking-wide">
-        <a href="#work" class="transition-colors hover:text-white flex items-center gap-1.5 group">
-          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-          Work
-        </a>
-        <a href="#services" class="transition-colors hover:text-white flex items-center gap-1.5 group">
-          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-          Services
-        </a>
-        <a href="#about" class="transition-colors hover:text-white flex items-center gap-1.5 group">
-          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-          About
-        </a>
-        <a href="#contact" class="transition-colors hover:text-white flex items-center gap-1.5 group">
-          <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-          Contact
-        </a>
-      </nav>
-
-      <!-- 'Hire Me' CTA Button with emerald glow border -->
-      <a href="#contact" class="glow-emerald-border relative inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-emerald-500/70 bg-[#0B1015]/90 text-sm font-semibold text-white tracking-wide overflow-hidden group">
-        <span class="absolute inset-0 bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-        <span class="relative flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span class="text-emerald-300 group-hover:text-white transition-colors">Hire Me</span>
-          <svg class="w-4 h-4 text-emerald-400 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-          </svg>
+        <span class="font-epilogue font-extrabold text-xl md:text-2xl text-white tracking-tight group-hover:text-emerald-300 transition-colors">
+          Ryan<span class="text-emerald-400">.</span>Studio
         </span>
       </a>
+
+      <!-- Center Nav Links + Right CTA -->
+      <div class="flex items-center space-x-6 md:space-x-10">
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-400 tracking-wide">
+          <a href="#work" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+            <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            Work
+          </a>
+          <a href="#services" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+            <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            Services
+          </a>
+          <a href="#about" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+            <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            About
+          </a>
+          <a href="#contact" class="transition-colors hover:text-white flex items-center gap-1.5 group">
+            <span class="w-1 h-1 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            Contact
+          </a>
+        </nav>
+
+        <!-- 'Hire Me' CTA Button with emerald glow border -->
+        <a href="#contact" class="glow-emerald-border relative inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-emerald-500/70 bg-[#0B1015]/90 text-sm font-semibold text-white tracking-wide overflow-hidden group">
+          <span class="absolute inset-0 bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+          <span class="relative flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-emerald-300 group-hover:text-white transition-colors">Hire Me</span>
+            <svg class="w-4 h-4 text-emerald-400 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Center Hero Section -->
-  <main class="w-full max-w-5xl mx-auto px-6 pt-6 pb-12 flex-1 flex flex-col items-center justify-center text-center relative z-20">
+  <main id="hero" class="w-full max-w-5xl mx-auto px-6 pt-28 md:pt-32 pb-12 flex-1 flex flex-col items-center justify-center text-center relative z-20">
     
     <!-- Status / Availability Micro Badge -->
     <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-950/20 backdrop-blur-md mb-8 shadow-sm">
@@ -305,7 +307,7 @@
     </div>
 
   
-<section id="work" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20">
+<section id="work" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20 scroll-mt-24">
 <div class="flex flex-col w-full text-zinc-200">
 <!-- Interactive Filter State & Scope Wrapper -->
 <section class="w-full relative z-10 py-6 md:py-10" id="portfolio-archive">
@@ -863,7 +865,7 @@
   </div>
 </section>
 
-<section id="contact" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20">
+<section id="contact" class="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-20 scroll-mt-24">
 <div class="flex flex-col w-full text-zinc-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
 <!-- Top Section Header -->
 <div class="w-full flex flex-col items-center text-center mb-12 sm:mb-16">
